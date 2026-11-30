@@ -533,11 +533,13 @@ a.feat:hover h3{color:var(--teal)}
 .tile h3,.tile .caps,.tile .go{text-align:center;justify-self:center}
 .tile{justify-items:center;padding-bottom:34px}
 .tile:hover,.tile:focus-visible{border-radius:26px}
+.tile:hover img{transform:scale(1.08)}
 @media (prefers-reduced-motion: reduce){.tile{transition:none}}
 
 .tile{aspect-ratio:2/1;min-height:0;align-content:center;padding:0 14% 6%}
 .tile h3{font-size:clamp(22px,2.4vw,30px)}
 .tile .go{display:none}
+@media (max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:0 10% 6%}.tile h3{font-size:18px}.tile .caps{font-size:9px}}
 /* featured half-circles open into the full photo on hover, like the tiles */
 .feat .art{transition:border-radius .45s cubic-bezier(.2,.8,.2,1)}
 a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
@@ -587,22 +589,6 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .featured a.feat:hover .art .no{border-radius:8px}
   .featured a.feat:hover h3{color:var(--teal)}
 }
-/* explore tiles: vertical half-circles; each pair forms a circle */
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5px;row-gap:clamp(16px,3vw,28px)}
-.tile{aspect-ratio:1/2;min-height:0;padding:0 10%;align-content:center;justify-items:center;text-align:center;transition:border-radius .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.tiles .tile:nth-child(odd){border-radius:9999px 0 0 9999px;padding-left:18%;transform-origin:100% 50%}
-.tiles .tile:nth-child(even){border-radius:0 9999px 9999px 0;padding-right:18%;transform-origin:0 50%}
-.tile::after{background:linear-gradient(180deg,rgba(14,15,44,.15),rgba(14,15,44,.6))}
-.tile h3{font-size:clamp(20px,2vw,28px)}
-.tiles .tile:hover,.tiles .tile:focus-visible{border-radius:22px;transform:scale(1.06);z-index:2;box-shadow:0 18px 40px rgba(14,15,44,.28)}
-@media (min-width:861px){
-  .tiles{grid-template-columns:1fr 1fr clamp(16px,3vw,36px) 1fr 1fr clamp(16px,3vw,36px) 1fr 1fr}
-  .tiles .tile:nth-child(1){grid-column:1}.tiles .tile:nth-child(2){grid-column:2}
-  .tiles .tile:nth-child(3){grid-column:4}.tiles .tile:nth-child(4){grid-column:5}
-  .tiles .tile:nth-child(5){grid-column:7}.tiles .tile:nth-child(6){grid-column:8}
-  .tiles .tile{grid-row:1}
-}
-@media (max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* narrow screens: circle on top, captions in two columns underneath */
 @media (max-width:860px){
   .featured{--q:min(44vw,280px);grid-template-columns:var(--q) var(--q);grid-template-rows:var(--q) var(--q) auto auto;justify-content:center;row-gap:6px}
@@ -614,17 +600,6 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .featured a.feat:nth-child(1) .art,.featured a.feat:nth-child(3) .art{grid-column:1}
   .featured a.feat:nth-child(2) .art,.featured a.feat:nth-child(4) .art{grid-column:2}
 }
-/* explore tiles: on hover each half opens into a landscape photo over its pair */
-.tiles{container-type:inline-size;--tw:calc((100cqi - 5px) / 2);grid-auto-rows:calc(var(--tw) * 2)}
-.tiles .tile{aspect-ratio:auto;width:var(--tw);height:calc(var(--tw) * 2);align-self:center;transition:border-radius .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.tiles .tile:nth-child(odd){justify-self:start}
-.tiles .tile:nth-child(even){justify-self:end}
-.tiles .tile:hover,.tiles .tile:focus-visible{transform:none;width:calc(var(--tw) * 2.2);height:calc(var(--tw) * 1.5);border-radius:22px;z-index:3}
-@media (min-width:861px){
-  .tiles{--sp:clamp(16px,3vw,36px);--tw:calc((100cqi - 2 * var(--sp) - 35px) / 6);grid-template-rows:calc(var(--tw) * 2)}
-}
-.tiles .tile{transition:border-radius .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.tiles .tile:nth-child(even):hover,.tiles .tile:nth-child(even):focus-visible{margin-left:calc(var(--tw) * -1.2)}
 /* founder card: portrait as a true vertical half-circle */
 .card{grid-template-columns:auto minmax(0,1fr);min-height:clamp(440px,46vw,560px)}
 .card .left{min-height:0;background:transparent}
