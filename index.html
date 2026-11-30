@@ -504,6 +504,13 @@ a.press-item:hover{border-color:var(--teal)}
 .feat .art .no{right:auto;left:50%;bottom:auto;top:10px;transform:translateX(-50%);font-size:clamp(40px,5vw,60px)}
 .feat .art .yr{left:16px;top:14px}
 .feat .art.photo::after{background:linear-gradient(180deg,rgba(14,15,44,.55),transparent 45%)}
+/* featured: no box, just the half-circle and its caption */
+a.feat{border:0;border-radius:0;background:none;overflow:visible}
+a.feat:hover{transform:none}
+.feat .art{margin:0}
+.feat .body{text-align:center;justify-items:center;padding:18px 12px 8px}
+.feat .body p{max-width:40ch}
+a.feat:hover h3{color:var(--teal)}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
