@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWSM+ Design Studio</title>
+<meta name="description" content="AWSM+ Design Studio: bamboo architecture, design-build and furniture by AJ Verga, Principal Architect. Island Garden City of Samal, Davao del Norte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Forum&family=Josefin+Sans:wght@400;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the calling card at web scale. An indigo-to-teal half-bowl, a gold ring, flared lowercase serif names, spaced caps. The work leads. */
+:root{
+  --paper:#FFFFFF;
+  --mist:#F1F3F2;
+  --ink:#1F1F52;
+  --muted:#5A5E79;
+  --indigo:#26266E;
+  --teal:#13896D;
+  --gold:#B19C55;
+  --line:#DFE1E7;
+  --on-dark:#FFFFFF;
+  --display:"Forum", "Optima", "Candara", Georgia, serif;
+  --caps:"Josefin Sans", "Futura", "Century Gothic", sans-serif;
+  --mark:"Varela Round", "Comfortaa", system-ui, sans-serif;
+  --body:"Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E0F2C; --mist:#15173A; --ink:#ECEDF7; --muted:#A5A8C6;
+    --indigo:#2A2B78; --teal:#2BB28E; --gold:#CDB86D; --line:#24275A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E0F2C; --mist:#15173A; --ink:#ECEDF7; --muted:#A5A8C6;
+  --indigo:#2A2B78; --teal:#2BB28E; --gold:#CDB86D; --line:#24275A; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.caps{font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.28em;text-transform:uppercase}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(32px,5vw,52px)}
+.sec-head h2{font-family:var(--display);font-size:clamp(42px,6vw,74px);line-height:1;text-transform:lowercase}
+.sec-head .caps{color:var(--teal);display:block;margin-bottom:14px}
+.sec-head p{margin:0;color:var(--muted);max-width:48ch}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* Wordmark */
+.wordmark{display:inline-grid;justify-items:center;line-height:1;text-decoration:none}
+.wordmark .w{font-family:var(--mark);font-weight:700;font-size:28px;letter-spacing:-.02em}
+.wordmark .w sup{font-size:.72em;color:var(--teal);vertical-align:.32em;margin-left:1px}
+.wordmark .s{font-family:var(--caps);font-weight:600;font-size:9px;letter-spacing:.24em;margin-top:4px}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+nav.links{display:flex;gap:clamp(14px,2.6vw,32px)}
+nav.links a{text-decoration:none;color:var(--muted);font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase}
+nav.links a:hover{color:var(--teal)}
+@media (max-width:760px){nav.links{display:none}}
+
+/* hero: the card's back face */
+.hero{position:relative;padding:0 0 clamp(40px,6vw,64px);overflow:hidden}
+.bowl{position:relative;width:min(1100px,150vw);aspect-ratio:2/1;margin:0 auto;left:50%;transform:translateX(-50%);border-radius:0 0 9999px 9999px;overflow:hidden;background:linear-gradient(200deg,var(--teal) 0%,var(--indigo) 78%)}
+.bowl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ring{position:absolute;left:50%;top:0;width:30%;aspect-ratio:1;transform:translate(-50%,-48%);border-radius:50%;background:var(--gold);box-shadow:0 0 0 clamp(8px,1.2vw,14px) var(--paper);overflow:hidden}
+.ring::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 6px,color-mix(in srgb,var(--indigo) 22%,transparent) 6px 8px)}
+.bowl .center{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;color:var(--on-dark);text-align:center;width:80%}
+.bowl .wordmark .w{font-size:clamp(46px,7vw,92px)}
+.bowl .wordmark .w sup{color:var(--on-dark)}
+.bowl .wordmark .s{font-size:clamp(11px,1.3vw,16px);letter-spacing:.3em;margin-top:8px}
+.hero h1{font-family:var(--display);text-transform:lowercase;font-size:clamp(26px,3.4vw,40px);text-align:center;margin-top:clamp(24px,3vw,36px);color:var(--indigo)}
+:root[data-theme="dark"] .hero h1{color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero h1{color:var(--ink)}}
+.hero .sub{text-align:center;color:var(--muted);max-width:52ch;margin:12px auto 0}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;padding:13px 26px;border-radius:999px;text-decoration:none;font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;border:1.5px solid var(--indigo);transition:background .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.solid:hover{background:var(--indigo);border-color:var(--indigo)}
+.btn.ghost{color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:640px){.bowl{width:170vw}.bowl .center{top:62%}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:24px clamp(14px,2.4vw,28px);border-right:1px solid var(--line);display:grid;gap:2px}
+.stat:last-child{border-right:0}
+.stat b{font-family:var(--display);font-weight:400;font-size:46px;line-height:1;color:var(--teal);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:15px;line-height:1.4}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section.block{padding:clamp(72px,9vw,120px) 0}
+section.alt{background:var(--mist)}
+
+/* featured */
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.feat{border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--paper);border:1px solid var(--line)}
+.feat .art{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--bg)}
+.feat .art canvas{position:absolute;inset:0;width:100%;height:100%}
+.feat .art .no{position:absolute;right:22px;bottom:12px;font-family:var(--display);font-size:clamp(56px,7vw,88px);line-height:1;color:var(--on-dark);opacity:.9}
+.feat .art .yr{position:absolute;left:22px;top:18px;color:var(--on-dark)}
+.feat .body{padding:22px 26px 28px;display:grid;gap:6px;align-content:start}
+.feat h3{font-family:var(--display);font-size:clamp(30px,3.4vw,40px);line-height:1.05;text-transform:lowercase}
+.feat .where{color:var(--teal);font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.feat p{margin:6px 0 0;color:var(--muted)}
+@media (max-width:760px){.featured{grid-template-columns:1fr}}
+
+/* index */
+.index-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:clamp(64px,8vw,96px) 0 18px}
+.index-head h3{font-family:var(--display);font-size:clamp(32px,4vw,44px);text-transform:lowercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.filters button:hover{border-color:var(--teal)}
+.index{width:100%;border-collapse:collapse}
+.index th{text-align:left;font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:0 16px 12px 0;border-bottom:1.5px solid var(--ink)}
+.index td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.index td.no{font-family:var(--caps);font-size:13px;color:var(--muted);width:56px;font-variant-numeric:tabular-nums}
+.index td.name{font-family:var(--display);font-size:24px;line-height:1.15;text-transform:lowercase}
+.index td.where{color:var(--muted)}
+.index td.yr{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;padding-right:0}
+.index tbody tr{transition:background .2s}
+.index tbody tr:hover{background:var(--mist)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+.dot.live{background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}
+.index tr[hidden]{display:none}
+@media (max-width:760px){
+  .index thead{display:none}
+  .index,.index tbody,.index tr,.index td{display:block;width:100%!important;text-align:left!important}
+  .index tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .index td{border:0;padding:2px 0}
+}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+.about h3{font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.about p{margin:0 0 16px;max-width:58ch}
+.about ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:58ch}
+.about .blk+.blk{margin-top:32px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--ink)}
+.svc{padding:26px 24px 30px 0;display:grid;gap:10px;align-content:start;border-bottom:1px solid var(--line)}
+.svc:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.svc .n{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.svc h3{font-family:var(--display);font-size:28px;line-height:1.1;text-transform:lowercase}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+@media (max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{padding-left:0!important;border-left:0!important;padding-right:20px}}
+@media (max-width:560px){.services{grid-template-columns:1fr}}
+
+/* practice */
+.how{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,64px);align-items:start}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:1.5px solid var(--ink)}
+.step .n{font-family:var(--display);font-size:46px;line-height:.9;color:var(--teal)}
+.step h3{font-family:var(--display);font-size:26px;text-transform:lowercase;margin-bottom:4px}
+.step p{margin:0;color:var(--muted)}
+.spec{background:linear-gradient(200deg,var(--teal),var(--indigo) 80%);color:#fff;border-radius:28px;padding:30px;position:sticky;top:92px}
+.spec h3{font-family:var(--display);font-size:30px;text-transform:lowercase;margin-bottom:14px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.spec dt,.spec dd{padding:11px 0;margin:0;border-top:1px solid rgba(255,255,255,.2)}
+.spec dt{font-family:var(--caps);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;padding-right:16px;padding-top:14px}
+.spec dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.spec p{margin:16px 0 0;font-size:15px;opacity:.88}
+@media (max-width:860px){.how{grid-template-columns:1fr}.spec{position:static}}
+
+/* founder: the card's front face */
+.card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border-radius:30px;overflow:hidden;background:var(--gold);color:#fff;min-height:420px}
+.card .left{position:relative;overflow:hidden;background:var(--gold)}
+.card .left::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(0,0,0,.10) 34px 38px,transparent 38px 64px)}
+.card .d{position:absolute;top:-10%;bottom:-10%;left:22%;width:120%;border-radius:0 9999px 9999px 0;background:linear-gradient(180deg,var(--teal),var(--indigo));display:grid;place-items:center start;padding-left:16%}
+.card .d b{font-family:var(--display);font-weight:400;font-size:clamp(80px,11vw,150px);line-height:1;color:#fff;opacity:.95}
+.card .badge{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:clamp(110px,13vw,150px);aspect-ratio:1;border-radius:50%;background:#fff;color:#1F1F52;display:grid;place-items:center;box-shadow:0 0 0 6px var(--gold);z-index:1}
+.card .badge .wordmark .w{font-size:clamp(24px,2.6vw,30px)}
+.card .badge .wordmark .w sup{color:#13896D}
+.card .right{padding:clamp(28px,4vw,52px);display:grid;align-content:center;gap:18px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 92%,#000),var(--gold))}
+.card h3{font-family:var(--display);font-size:clamp(48px,6.4vw,84px);line-height:1;text-transform:lowercase}
+.card .role{font-family:var(--caps);font-weight:600;letter-spacing:.32em;font-size:clamp(12px,1.3vw,15px);text-transform:uppercase;margin-top:-6px}
+.card p{margin:0;max-width:52ch;color:rgba(255,255,255,.95)}
+.creds{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.creds li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:10px;vertical-align:2px}
+@media (max-width:820px){.card{grid-template-columns:1fr}.card .left{min-height:220px}}
+
+/* contact */
+.contact{background:linear-gradient(200deg,var(--teal) 0%,var(--indigo) 70%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.contact .wrap{position:relative;z-index:1;display:grid;justify-items:center;gap:22px}
+.contact h2{font-family:var(--display);font-size:clamp(44px,6.4vw,80px);line-height:1;text-transform:lowercase}
+.contact .lines{display:grid;gap:6px;font-size:clamp(18px,2vw,22px)}
+.contact .lines a{text-decoration:none;font-variant-numeric:tabular-nums}
+.contact .lines a:hover{color:var(--gold)}
+.contact address{font-style:normal;font-family:var(--display);font-size:17px;opacity:.9;max-width:44ch}
+.contact .ring2{position:absolute;width:420px;aspect-ratio:1;border-radius:50%;border:40px solid color-mix(in srgb,var(--gold) 55%,transparent);left:-180px;bottom:-200px}
+
+/* pages */
+.view[hidden]{display:none}
+nav.links a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal);padding-bottom:4px}
+@media (max-width:760px){
+  header.top .wrap{height:auto;flex-direction:column;align-items:stretch;gap:8px;padding-top:10px;padding-bottom:0}
+  header.top .wordmark{align-self:center}
+  nav.links{display:flex;overflow-x:auto;gap:22px;padding:6px 0 10px;scrollbar-width:none;justify-content:space-between}
+  nav.links::-webkit-scrollbar{display:none}
+  nav.links a{white-space:nowrap;font-size:11.5px}
+}
+
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.door{display:grid;gap:10px;align-content:start;min-height:200px;padding:28px;border-radius:28px;background:var(--paper);border:1px solid var(--line);text-decoration:none;transition:transform .25s,border-color .25s}
+.door:hover{transform:translateY(-4px);border-color:var(--teal)}
+.door .caps{color:var(--teal)}
+.door h3{font-family:var(--display);font-size:30px;line-height:1.1;text-transform:lowercase}
+.door .go{align-self:end;font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.door.dark{background:linear-gradient(200deg,var(--teal),var(--indigo) 80%);color:#fff;border-color:transparent}
+.door.dark .caps,.door.dark .go{color:rgba(255,255,255,.85)}
+@media (max-width:820px){.doors{grid-template-columns:1fr}.door{min-height:0}}
+@media (prefers-reduced-motion: reduce){.door:hover,.feat:hover{transform:none}}
+
+a.feat{text-decoration:none;color:inherit;transition:transform .25s,border-color .25s}
+a.feat:hover{transform:translateY(-4px);border-color:var(--teal)}
+.index td.name a{text-decoration:none}
+.index td.name a:hover{color:var(--teal)}
+.index tbody tr{cursor:pointer}
+
+/* project page */
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);margin-bottom:22px}
+.crumbs a{text-decoration:none;color:var(--teal)}
+.crumbs a:hover{text-decoration:underline}
+.pp-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.pp-head h1{font-family:var(--display);font-size:clamp(52px,8vw,104px);line-height:.95;text-transform:lowercase}
+.pp-head .where{font-family:var(--caps);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-size:13px;margin-bottom:12px}
+.pp-head p{margin:0;color:var(--muted);max-width:44ch}
+.pp-art{aspect-ratio:21/9;border-radius:30px;overflow:hidden;position:relative;background:var(--bg)}
+.pp-art canvas{position:absolute;inset:0;width:100%;height:100%}
+.pp-art .no{position:absolute;right:28px;bottom:10px;font-family:var(--display);font-size:clamp(80px,12vw,160px);line-height:1;color:#fff;opacity:.9}
+.pp-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);margin-top:clamp(32px,4vw,48px)}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1.5px solid var(--ink)}
+.facts dt,.facts dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding-right:20px;padding-top:16px}
+.facts dd{font-weight:600}
+.pp-note{display:grid;gap:16px;align-content:start}
+.pp-note p{margin:0;max-width:58ch}
+.pp-note .muted{color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line);padding-top:24px}
+.pager a{text-decoration:none;display:grid;gap:4px}
+.pager a:last-child{text-align:right}
+.pager .caps{color:var(--muted);font-size:11.5px}
+.pager b{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.6vw,30px);text-transform:lowercase}
+.pager a:hover b{color:var(--teal)}
+@media (max-width:820px){.pp-head,.pp-body{grid-template-columns:1fr}.pp-art{aspect-ratio:16/10}}
+
+nav.links a.nav-cta{color:#fff;background:var(--teal);padding:8px 14px;border-radius:999px;box-shadow:none}
+nav.links a.nav-cta:hover{background:var(--indigo);color:#fff}
+nav.links a.nav-cta[aria-current="page"]{background:var(--indigo);color:#fff;box-shadow:none;padding-bottom:8px}
+@media (max-width:1020px) and (min-width:761px){nav.links{gap:16px}nav.links a{letter-spacing:.12em;font-size:11.5px}}
+
+/* packages */
+.packages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pkg{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px 26px 28px;display:grid;gap:12px;align-content:start;position:relative;overflow:hidden}
+.pkg::before{content:"";position:absolute;right:-50px;top:-50px;width:120px;height:120px;border-radius:50%;background:var(--c)}
+.pkg .st{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.pkg h3{font-family:var(--display);font-size:28px;line-height:1.1;text-transform:lowercase;padding-right:56px}
+.pkg p{margin:0;color:var(--muted);font-size:16px}
+.pkg ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15.5px}
+.pkg li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.pkg li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px}
+.pkg .ex{margin-top:4px;font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.pkg .ex:hover{color:var(--teal)}
+@media (max-width:960px){.packages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.packages{grid-template-columns:1fr}}
+
+/* catalogue */
+.cat-group+.cat-group{margin-top:clamp(48px,6vw,72px)}
+.cat-group>h3{font-family:var(--display);font-size:clamp(30px,3.6vw,40px);text-transform:lowercase;margin-bottom:18px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.item{border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--paper)}
+.item .art{aspect-ratio:4/3;position:relative;background:var(--bg)}
+.item .art canvas{position:absolute;inset:0;width:100%;height:100%}
+.item .art .badge2{position:absolute;left:18px;top:16px;font-family:var(--caps);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#1F1F52;padding:5px 10px;border-radius:999px}
+.item .body{padding:20px 22px 24px;display:grid;gap:8px;align-content:start}
+.item h4{margin:0;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;text-transform:lowercase}
+.item p{margin:0;color:var(--muted);font-size:15.5px}
+.item .spec2{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.item .spec2 span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--mist);color:var(--ink)}
+.item .btn{justify-self:start;margin-top:8px;padding:10px 20px;font-size:12px}
+@media (max-width:960px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.items{grid-template-columns:1fr}}
+
+/* community */
+.community{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(28px,5vw,64px)}
+.com-h{font-family:var(--display);font-size:clamp(28px,3.2vw,36px);text-transform:lowercase;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.com-list{list-style:none;margin:0;padding:0}
+.com-list li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.com-list .yr{font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.14em;color:var(--teal);padding-top:3px}
+.com-list b{display:block;font-weight:700}
+.com-list span:not(.yr){color:var(--muted);font-size:15.5px}
+.talks{margin-top:clamp(48px,6vw,72px);border-radius:30px;padding:clamp(26px,4vw,44px);background:linear-gradient(200deg,var(--teal),var(--indigo) 80%);color:#fff;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.talks .caps{color:rgba(255,255,255,.85)}
+.talks h3{font-family:var(--display);font-size:clamp(32px,4vw,46px);text-transform:lowercase;margin:6px 0 8px}
+.talks p{margin:0;max-width:56ch;opacity:.92}
+.talks .btn.solid{background:#fff;color:#1F1F52;border-color:#fff}
+.talks .btn.solid:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+@media (max-width:820px){.community{grid-template-columns:1fr}}
+
+/* start a project */
+.start-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,64px);align-items:start}
+.start-info .caps{color:var(--teal)}
+.start-info h2{font-family:var(--display);font-size:clamp(42px,5.6vw,68px);line-height:1;text-transform:lowercase;margin:12px 0 16px}
+.start-info p{color:var(--muted);margin:0 0 28px;max-width:44ch}
+.reach{margin:0;border-top:1.5px solid var(--ink)}
+.reach div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.reach dt{font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.reach dd{margin:0}
+.reach a{text-decoration:none}
+.reach a:hover{color:var(--teal)}
+.brief{background:var(--mist);border-radius:30px;padding:clamp(22px,3.4vw,38px);display:grid;gap:18px}
+.brief label,.brief legend{display:grid;gap:7px;font-weight:700;font-size:15px}
+.brief .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.brief input,.brief select,.brief textarea{font:inherit;font-weight:400;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+.brief textarea{resize:vertical}
+.brief input:focus,.brief select:focus,.brief textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.brief fieldset{border:0;margin:0;padding:0}
+.brief legend{margin-bottom:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.checks input{width:auto;accent-color:var(--teal);margin:0}
+.checks label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--paper))}
+.brief .btn{justify-self:start;cursor:pointer;font-family:var(--caps)}
+.err{margin:0;color:#B3261E;font-weight:700;min-height:0}
+.err:empty{display:none}
+.out{border-top:1.5px solid var(--ink);padding-top:18px;display:grid;gap:12px}
+.out h3{font-family:var(--display);font-size:28px;text-transform:lowercase}
+.out pre{margin:0;white-space:pre-wrap;font-family:var(--body);font-size:15.5px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-height:340px;overflow:auto}
+.out-actions{display:flex;flex-wrap:wrap;gap:10px}
+.out-actions .btn{padding:11px 20px;font-size:12px}
+.hint{margin:0;color:var(--muted);font-size:14.5px}
+@media (max-width:860px){.start-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.brief .row2{grid-template-columns:1fr}}
+
+.index tr.grp th{text-align:left;padding:34px 0 12px;border-bottom:1.5px solid var(--ink)}
+.index tbody tr.grp:first-child th{padding-top:14px}
+.index tr.grp .gname{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.6vw,30px);text-transform:lowercase;letter-spacing:0;color:var(--ink);margin-right:14px}
+.index tr.grp .gnote{font-family:var(--body);font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--muted)}
+.index tbody tr.grp{cursor:default}
+.index tbody tr.grp:hover{background:none}
+@media (max-width:760px){.index tr.grp{padding:28px 0 6px;border-bottom:1.5px solid var(--ink)}.index tr.grp th{display:block;border:0;padding:0}.index tr.grp .gnote{display:block}}
+
+.bowl-card{width:min(900px,150vw);margin:0 0 0 50%;position:relative;transform:translateX(-50%)}
+.bowl-card img.bowl-art{display:block;width:100%;height:auto}
+.bowl-card .bowl-logo{position:absolute;left:50%;top:68%;width:21%;height:auto;transform:translate(-50%,-50%)}
+.brand-logo{display:block;line-height:0}
+.logo{height:46px;width:auto}
+.logo-foot{height:40px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}}
+:root[data-theme="dark"] .logo{filter:brightness(0) invert(1)}
+.card .left .card-front{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+@media (max-width:640px){.bowl-card{width:170vw}}
+
+.career{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);max-width:900px}
+.career li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.career .yr{font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.12em;color:var(--teal);padding-top:4px;font-variant-numeric:tabular-nums}
+.career b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;text-transform:lowercase}
+.career span:not(.yr){color:var(--muted);font-size:15.5px}
+@media (max-width:600px){.career li{grid-template-columns:1fr;gap:4px}}
+
+.press{margin-bottom:clamp(48px,6vw,72px)}
+.press-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.press-item{display:grid;gap:8px;align-content:start;padding:24px;border-radius:24px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:inherit}
+a.press-item:hover{border-color:var(--teal)}
+.press-item .caps{color:var(--teal);font-size:11.5px}
+.press-item b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.2}
+.press-item .pd{color:var(--muted);font-size:15px}
+.press-item .go{margin-top:6px;font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.press-note a{color:var(--teal);font-weight:700;text-decoration:none}
+.press-note a:hover{text-decoration:underline}
+@media (max-width:860px){.press-list{grid-template-columns:1fr}}
+
+.licenses{margin-top:clamp(48px,6vw,72px);max-width:900px}
+.lic-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lic-list li{display:grid;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:18px}
+.lic-list b{font-weight:700}
+.lic-list span{color:var(--muted);font-size:14.5px}
+@media (max-width:600px){.lic-list{grid-template-columns:1fr}}
+
+.map-block{margin:clamp(64px,8vw,96px) 0 0}
+.map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:18px}
+.map-head h3{font-family:var(--display);font-size:clamp(32px,4vw,44px);text-transform:lowercase}
+.map-head p{margin:0;color:var(--muted);max-width:46ch}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+#ph-map{width:100%;height:auto;display:block;max-height:760px}
+#ph-map .sea{fill:var(--mist)}
+#ph-map .land{fill:color-mix(in srgb,var(--sage,var(--teal)) 0%,var(--paper));stroke:color-mix(in srgb,var(--teal) 45%,var(--line));stroke-width:1.2;stroke-linejoin:round}
+#ph-map .region{font-family:var(--caps);font-size:11px;letter-spacing:.3em;text-transform:uppercase;fill:var(--muted);text-anchor:middle;opacity:.7}
+#ph-map .hub{cursor:pointer;outline:none}
+#ph-map .hub .dot{fill:var(--indigo);transition:fill .2s}
+#ph-map .hub .halo{fill:var(--teal);opacity:0;transition:opacity .2s}
+#ph-map .hub:hover .halo,#ph-map .hub:focus-visible .halo{opacity:.18}
+#ph-map .hub.on .halo{opacity:.28}
+#ph-map .hub.on .dot{fill:var(--teal)}
+#ph-map .hub:focus-visible .dot{stroke:var(--ink);stroke-width:2}
+#ph-map .cnt{fill:#fff;font-family:var(--caps);font-weight:600;font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#ph-map .studio-pin circle{fill:var(--gold)}
+#ph-map .lead{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+#ph-map .pt{fill:var(--ink)}
+#ph-map .studio-pin text{font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;fill:var(--ink);text-anchor:middle}
+.hub-panel{position:sticky;top:92px;border:1px solid var(--line);border-radius:28px;padding:24px 24px 18px;background:var(--paper)}
+.hub-panel .caps{color:var(--teal)}
+.hub-panel h4{margin:6px 0 2px;font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;text-transform:lowercase}
+.hub-count{margin:0 0 12px;color:var(--muted)}
+.hub-panel ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:520px;overflow:auto}
+.hub-panel li a{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:8px;border-radius:14px;text-decoration:none}
+.hub-panel li a:hover{background:var(--mist)}
+.hub-panel li img,.hub-panel li .ph{width:64px;height:48px;object-fit:cover;border-radius:10px;background:var(--mist);display:block}
+.hub-panel b{display:block;font-weight:700}
+.hub-panel small{color:var(--muted);font-size:13.5px}
+.lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.lg.awsm{background:var(--teal)}.lg.kc{background:var(--gold)}.lg.hayag{background:var(--indigo)}.lg.early{background:var(--muted)}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--muted);font-size:14px}
+@media (max-width:820px){.map-wrap{grid-template-columns:1fr}.hub-panel{position:static}#ph-map{max-width:460px;margin:0 auto}}
+
+.parts-nav{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(32px,4vw,48px) 0 8px}
+.parts-nav a{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.parts-nav a:hover{border-color:var(--teal);color:var(--ink)}
+.part{margin-top:clamp(36px,5vw,56px);scroll-margin-top:90px}
+.part-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.part-head h3{font-family:var(--display);font-size:clamp(28px,3.4vw,38px);text-transform:lowercase}
+.part-head span{color:var(--muted)}
+.part .gallery{margin-top:18px}
+
+.part-desc{margin:14px 0 0;max-width:68ch;color:var(--muted)}
+.banner{position:relative;min-height:clamp(320px,52vw,560px);display:grid;align-items:end;overflow:hidden;background:var(--indigo)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,44,0) 35%,rgba(14,15,44,.72))}
+.banner .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(28px,5vw,56px)}
+.banner p{margin:0;font-family:var(--display);font-size:clamp(34px,5.4vw,68px);line-height:1.05;color:#fff;text-transform:lowercase}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.recog .caps{color:var(--teal)}
+.recog-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.recog-list li{padding:20px 20px 22px 0;display:grid;gap:6px;align-content:start;border-right:1px solid var(--line)}
+.recog-list li+li{padding-left:20px}
+.recog-list li:last-child{border-right:0}
+.recog-list b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;text-transform:lowercase}
+.recog-list span{color:var(--muted);font-size:15px}
+.worked{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.worked p{margin:8px 0 0;font-family:var(--display);font-size:clamp(19px,2vw,23px);line-height:1.5;color:var(--ink)}
+@media (max-width:900px){.recog-list{grid-template-columns:1fr 1fr}.recog-list li{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line)}}
+@media (max-width:540px){.recog-list{grid-template-columns:1fr}}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:clamp(48px,6vw,72px)}
+.pillar{border-radius:26px;padding:24px;background:var(--mist);display:grid;gap:10px;align-content:start}
+.pillar .n{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--teal)}
+.pillar h3{font-family:var(--display);font-size:28px;line-height:1.05;text-transform:lowercase}
+.pillar p{margin:0;color:var(--muted);font-size:15.5px}
+@media (max-width:960px){.pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.pillars{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{position:relative;display:grid;align-content:end;gap:4px;min-height:240px;padding:22px;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;background:var(--indigo)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,44,0) 30%,rgba(14,15,44,.75))}
+.tile>*:not(img){position:relative;z-index:1}
+.tile .caps{color:rgba(255,255,255,.85)}
+.tile h3{font-family:var(--display);font-size:clamp(26px,2.8vw,34px);line-height:1.05;text-transform:lowercase}
+.tile:hover img{transform:scale(1.05)}
+.tile.dark{background:linear-gradient(200deg,var(--teal),var(--indigo) 80%)}
+.tile.dark::after{display:none}
+.tile .go{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+@media (prefers-reduced-motion: reduce){.tile:hover img{transform:none}}
+@media (max-width:860px){.tiles{grid-template-columns:1fr 1fr}.tile{min-height:180px}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot-nav a{text-decoration:none;font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.foot-nav a:hover{color:var(--teal)}
+.green{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:start}
+.green-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--ink)}
+.green-list li{padding:18px 18px 20px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.green-list b,.green-std b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15;text-transform:lowercase}
+.green-list span,.green-std li span{color:var(--muted);font-size:15px}
+.green-std{border-radius:26px;padding:24px;background:linear-gradient(200deg,var(--teal),var(--indigo) 80%);color:#fff}
+.green-std .caps{color:rgba(255,255,255,.85)}
+.green-std ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:14px}
+.green-std li{display:grid;gap:2px}
+.green-std b{text-transform:none}
+.green-std li span{color:rgba(255,255,255,.85)}
+@media (max-width:860px){.green{grid-template-columns:1fr}}
+@media (max-width:520px){.green-list{grid-template-columns:1fr}}
+/* menu: half-circle on hover and for the current page, like the card */
+@media (min-width:761px){
+  nav.links{align-self:stretch;align-items:center}
+  nav.links a:not(.nav-cta){position:relative;isolation:isolate;padding:6px 4px;transition:color .25s}
+  nav.links a:not(.nav-cta)::before{content:"";position:absolute;z-index:-1;left:50%;top:-18px;width:calc(100% + 30px);aspect-ratio:2/1;border-radius:0 0 999px 999px;background:linear-gradient(200deg,var(--teal),var(--indigo) 80%);transform:translateX(-50%) scaleY(0);transform-origin:top;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  nav.links a:not(.nav-cta):hover,nav.links a:not(.nav-cta):focus-visible,nav.links a:not(.nav-cta)[aria-current="page"]{color:#fff;box-shadow:none;padding-bottom:6px}
+  nav.links a:not(.nav-cta):hover::before,nav.links a:not(.nav-cta):focus-visible::before,nav.links a:not(.nav-cta)[aria-current="page"]::before{transform:translateX(-50%) scaleY(1)}
+  nav.links a:not(.nav-cta):focus-visible{outline:none}
+}
+@media (prefers-reduced-motion: reduce){nav.links a::before{transition:none}}
+/* photos */
+.thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+.thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
+.index td.name a{display:inline-flex;align-items:center;gap:14px}
+.art.photo img,.pp-art.photo img:not(.backdrop){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat .art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,44,.45),transparent 32%,transparent 55%,rgba(14,15,44,.6))}
+.feat .art span{z-index:1}
+.feat .art.photo img{transition:transform .5s}
+a.feat:hover .art.photo img{transform:scale(1.04)}
+.item .art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,44,.3),transparent 40%)}
+.item .art .badge2{z-index:1}
+.zoom{appearance:none;border:0;padding:0;margin:0;background:none;cursor:zoom-in;display:block;position:relative;overflow:hidden;width:100%;font:inherit;color:inherit}
+.zoom:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.pp-art.photo{background:var(--mist)}
+.pp-art .zoom{position:absolute;inset:0;width:100%;height:100%}
+.pp-art .zoom.small img:not(.backdrop){object-fit:contain}
+.pp-art .backdrop{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) saturate(1.1);opacity:.55}
+.pp-art .no{z-index:1;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.gallery{columns:3 260px;column-gap:14px;margin-top:clamp(28px,4vw,40px)}
+.gallery .zoom{margin:0 0 14px;break-inside:avoid;border-radius:18px}
+.gallery img{display:block;width:100%;height:auto;transition:transform .4s}
+.gallery .zoom:hover img{transform:scale(1.03)}
+@media (prefers-reduced-motion: reduce){.gallery .zoom:hover img,a.feat:hover .art.photo img{transform:none}}
+.bowl-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:grayscale(1) contrast(1.1);opacity:.38;mix-blend-mode:luminosity}
+.card .d{overflow:hidden}
+.card .d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 25%;filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.85}
+.field{margin:clamp(48px,6vw,72px) 0 0}
+.field-grid{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:14px;height:clamp(220px,26vw,320px)}
+.field-grid img{width:100%;height:100%;object-fit:cover;border-radius:20px;min-width:0}
+.field figcaption{margin-top:12px;color:var(--muted);font-size:15px}
+@media (max-width:760px){.field-grid{grid-template-columns:1fr 1fr;height:auto}.field-grid img{aspect-ratio:4/3;height:auto}}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(10,11,32,.94);display:grid;place-items:center;padding:56px 16px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(92vw,1400px);max-height:84vh;object-fit:contain;border-radius:8px}
+.lb-btn{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-btn:hover{background:rgba(255,255,255,.25)}
+.lb-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lb-close{top:14px;right:14px}
+.lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+.lb-next{right:14px;top:50%;transform:translateY(-50%)}
+.lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-family:var(--caps);letter-spacing:.16em;font-size:13px}
+
+footer{padding:24px 0;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand-logo" href="#home" aria-label="AWSM+ Design Studio, home"><img class="logo" src="img/logo-ink.png" alt=""></a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#catalogue" data-nav="catalogue">Catalogue</a>
+      <a href="#community" data-nav="community">Community</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#start" data-nav="start" class="nav-cta">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="view" data-view="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="bowl-card"><img class="bowl-art" src="img/hero-bowl.png" alt="" aria-hidden="true"><img class="bowl-logo" src="img/logo-white.png" alt="AWSM+ Design Studio"></div>
+    <div class="wrap">
+      <h1 id="hero-title">rooted in nature. designed for wonder.</h1>
+      <p class="sub">Bamboo architecture and design-build from Samal, Davao.</p>
+      <div class="cta">
+        <a class="btn solid" href="#portfolio">View portfolio</a>
+        <a class="btn ghost" href="#start">Start a project</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="Studio at a glance">
+    <div class="stat"><b id="proj-count">24</b><span>Projects in the portfolio</span></div>
+    <div class="stat"><b>2018</b><span>Working in green and bamboo architecture since</span></div>
+    <div class="stat"><b>6</b><span>Islands and provinces: Davao, Siargao, Negros, Cebu, Palawan, Pangasinan</span></div>
+    <div class="stat"><b>2025</b><span>AWSM+ founded on Samal</span></div>
+  </div>
+
+  <section class="banner" aria-label="Studio statement">
+    <img src="img/flow-forest-yoga-4.jpg" alt="Render of the Flow Forest Farm yoga shala, a bamboo structure under layered roofs in a forest clearing" loading="lazy">
+    <div class="wrap"><p>What will this place<br>feel like in twenty years?</p></div>
+  </section>
+
+  <section class="block" aria-labelledby="home-feat-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Featured</span><h2 id="home-feat-title">recent work</h2></div>
+      </div>
+      <div class="featured"></div>
+      <div class="cta" style="justify-content:flex-start;margin-top:32px"><a class="btn ghost" href="#portfolio"><span>See all <span class="pc">24</span> projects</span></a></div>
+    </div>
+  </section>
+
+  <section class="block recog" aria-labelledby="recog-title">
+    <div class="wrap">
+      <span class="caps">Recognition</span>
+      <h2 id="recog-title" class="vh">Recognition</h2>
+      <ul class="recog-list">
+        <li><b>Nominated, Best Furniture Design</b><span>PIFS · Sumi Dogbed</span></li>
+        <li><b>Featured in The Filipina Architect</b><span>On Amanleya Resort, 2024</span></li>
+        <li><b>ISO 22156 bamboo structural design</b><span>Region XI nominee, 2026</span></li>
+        <li><b>Licensed architect</b><span>PRC, 2022</span></li>
+      </ul>
+      <div class="worked">
+        <span class="caps">Worked with</span>
+        <p>Kawayan Collective · Hayag Farm School (formerly Bamboo Bootcamp) · Pamonric · Ayala Malls Abreeza · Vito Selma / Stonesets International · Department of Trade and Industry · UAP Davao</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner" aria-label="Studio statement">
+    <img src="img/kanakbai-4.jpg" alt="Render of a Tropical Kanakbai villa with open gables and a veranda on the beach at Dahican" loading="lazy">
+    <div class="wrap"><p>Every project is a chance<br>to curate wonder in a space.</p></div>
+  </section>
+
+  <section class="block alt" aria-label="Explore the site">
+    <div class="wrap tiles">
+      <a class="tile" href="#portfolio-hospitality"><img src="img/cafe-amanleya-1.jpg" alt="" loading="lazy"><span class="caps">Explore</span><h3>hospitality</h3></a>
+      <a class="tile" href="#portfolio-homes"><img src="img/tiny-bayani-1.jpg" alt="" loading="lazy"><span class="caps">Explore</span><h3>homes</h3></a>
+      <a class="tile" href="#portfolio-installations"><img src="img/bambreeza-2.jpg" alt="" loading="lazy"><span class="caps">Explore</span><h3>installations &amp; furniture</h3></a>
+      <a class="tile" href="#portfolio-community"><img src="img/flow-forest-yoga-1.jpg" alt="" loading="lazy"><span class="caps">Explore</span><h3>farms &amp; community</h3></a>
+      <a class="tile" href="#portfolio-interiors"><img src="img/abreeza-office-proposed-1.jpg" alt="" loading="lazy"><span class="caps">Explore</span><h3>interiors</h3></a>
+      <a class="tile dark" href="#start"><span class="caps">Collaborate</span><h3>start a project</h3><span class="go">Tell us about your site →</span></a>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="portfolio" hidden>
+  <section class="block" aria-labelledby="pf-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Portfolio · 2021–2026</span><h2 id="pf-title">selected work</h2></div>
+      </div>
+      <div class="featured"></div>
+
+      <div class="map-block" aria-labelledby="map-title">
+        <div class="map-head">
+          <h3 id="map-title">where we’ve built</h3>
+          <p>Each circle is a hub of projects. The bigger the circle, the more work there. Tap one to see what was built.</p>
+        </div>
+        <div class="map-wrap">
+          <svg id="ph-map" viewBox="0 0 600 760" role="img" aria-label="Map of the Philippines showing AWSM+ project hubs"></svg>
+          <aside class="hub-panel" id="hub-panel" aria-live="polite"></aside>
+        </div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="lg awsm"></i>AWSM+</span><span><i class="lg kc"></i>Kawayan Collective</span><span><i class="lg hayag"></i>Bamboo Bootcamp</span><span><i class="lg early"></i>Earlier work</span>
+        </div>
+      </div>
+
+      <div class="index-head">
+        <h3>project index</h3>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-f="all" aria-pressed="true" id="f-all">All</button>
+          <button type="button" data-f="hospitality" aria-pressed="false" id="f-hosp">Hospitality</button>
+          <button type="button" data-f="homes" aria-pressed="false" id="f-homes">Homes</button>
+          <button type="button" data-f="interiors" aria-pressed="false" id="f-int">Interiors</button>
+          <button type="button" data-f="installations" aria-pressed="false" id="f-inst">Installations &amp; furniture</button>
+          <button type="button" data-f="community" aria-pressed="false" id="f-com">Farms &amp; community</button>
+        </div>
+      </div>
+      <table class="index">
+        <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">Location</th><th scope="col">Scope</th><th scope="col" style="text-align:right">Year</th></tr></thead>
+        <tbody id="index-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<div class="view" data-view="about" hidden>
+  <section class="block" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">About the studio</span><h2 id="about-title">curating wonder in spaces</h2></div>
+      </div>
+      <div class="pillars" aria-label="What guides the studio">
+        <div class="pillar"><span class="n">01</span><h3>rooted in place</h3><p>Design from the site, its climate and its people.</p></div>
+        <div class="pillar"><span class="n">02</span><h3>design as a solution</h3><p>Every building should solve a real problem.</p></div>
+        <div class="pillar"><span class="n">03</span><h3>built to last</h3><p>Bamboo chosen, treated and detailed properly.</p></div>
+        <div class="pillar"><span class="n">04</span><h3>a little wonder</h3><p>One detail that makes people stop and smile.</p></div>
+      </div>
+      <div class="about">
+        <div>
+          <div class="blk">
+            <h3>Vision</h3>
+            <p>A new wave of Philippine design, rooted in Mindanaon creativity.</p>
+          </div>
+          <div class="blk">
+            <h3>History</h3>
+            <p>Founded on Samal in 2025 by AJ Verga, after years of bamboo work with Bamboo Bootcamp and Kawayan Collective.</p>
+          </div>
+        </div>
+        <div class="blk">
+          <h3>Mission</h3>
+          <p>Curating wonder in spaces through thoughtful design and responsible building.</p>
+          <ul>
+            <li>Sustainable, climate-responsive design</li>
+            <li>Livelihood and craft in every project</li>
+            <li>Filipino creativity, culturally grounded</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="founder-title">
+    <div class="wrap">
+      <div class="card">
+        <div class="left"><img class="card-front" src="img/card-front.jpg" alt="AJ Verga, from the AWSM+ calling card"></div>
+        <div class="right">
+          <h3 id="founder-title">aj verga</h3>
+          <div class="role">Principal Architect</div>
+          <p>AJ is a licensed architect working in tropical, eco-conscious design and bamboo across the Philippines.</p>
+          <ul class="creds">
+            <li>Licensed architect (PRC, 2022) and CIAP Authorized Managing Officer</li>
+            <li>Chair, CSO Committee, UAP Davao</li>
+            <li>Member, Davao regional bamboo council</li>
+            <li>Bamboo trainings at Green Village, Bali (2019) and Bamboo Bootcamp, now Hayag Farm School (2021)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="career-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Experience</span><h2 id="career-title">the path to awsm+</h2></div>
+      </div>
+      <ol class="career">
+        <li><span class="yr">2024–now</span><div><b>Principal Architect, AWSM+</b><span>Bamboo architecture, design-build and furniture.</span></div></li>
+        <li><span class="yr">2024–now</span><div><b>Director, UAP Davao Chapter</b><span>Education, Resilient Architects, External Affairs</span></div></li>
+        <li><span class="yr">2025–now</span><div><b>Committee on Environment and Ecology</b><span>UAP Commission on Governmental &amp; External Affairs.</span></div></li>
+        <li><span class="yr">2023–24</span><div><b>Bamboo Architect, Kawayan Collective</b><span>CBFT drawings, bamboo furniture, estimates.</span></div></li>
+        <li><span class="yr">2023–24</span><div><b>Designer scholar, Obra Design Masterclass</b><span>Mentored by Vito Selma; nominated at PIFS.</span></div></li>
+        <li><span class="yr">2023</span><div><b>Research Assistant, UP Mindanao</b><span>MA Urban and Regional Planning program.</span></div></li>
+        <li><span class="yr">2021</span><div><b>Bamboo Build Technical Staff, Bamboo Bootcamp</b><span>Now Hayag Farm School. Built the Matigsalug Hall.</span></div></li>
+        <li><span class="yr">2018–22</span><div><b>Junior Architect, ANCJ Architecture and Interior Design</b><span>Makati. Residential, commercial and industrial.</span></div></li>
+        <li><span class="yr">2013–18</span><div><b>BS Architecture, University of the Philippines Mindanao</b><span>Bamboo thesis: Fishscapes.</span></div></li>
+      </ol>
+      <div class="licenses">
+        <h3 class="com-h">licenses &amp; certifications</h3>
+        <ul class="lic-list">
+          <li><b>Architect</b><span>Professional Regulation Commission · 2022</span></li>
+          <li><b>Authorized Managing Officer</b><span>Construction Industry Authority of the Philippines · 2025</span></li>
+          <li><b>Safety Officer 2</b><span>Department of Labor and Employment · 2025</span></li>
+          <li><b>Autodesk Revit Architecture</b><span>Microcadd Institute · 2019</span></li>
+          <li><b>Computer-Aided Modeling, Rendering and Animation</b><span>University of the Philippines · 2018</span></li>
+          <li><b>Building Technology; Basic CADD</b><span>University of the Philippines · 2017</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="services" hidden>
+  <section class="block" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Services</span><h2 id="svc-title">end-to-end design and build</h2></div>
+      </div>
+      <div class="services">
+        <div class="svc"><span class="n">01</span><h3>architecture &amp; design-build</h3><p>Sustainable, climate-responsive buildings that work with local materials and context.</p></div>
+        <div class="svc"><span class="n">02</span><h3>interior design &amp; fit-out</h3><p>Functional, beautiful interiors for residential, commercial and hospitality projects.</p></div>
+        <div class="svc"><span class="n">03</span><h3>landscape &amp; environmental design</h3><p>Nature-based planning and green space woven into the site.</p></div>
+        <div class="svc"><span class="n">04</span><h3>furniture &amp; product design</h3><p>Locally crafted pieces in bamboo, wood and repurposed materials.</p></div>
+        <div class="svc"><span class="n">05</span><h3>workshops, training &amp; consultancy</h3><p>Capacity building in bamboo design, sustainability and the creative industries.</p></div>
+        <div class="svc"><span class="n">06</span><h3>sustainable materials research</h3><p>Product development and prototyping for local industries.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="pk-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Packages</span><h2 id="pk-title">from site visit to handover</h2></div>
+      </div>
+      <ol class="packages" id="packages"></ol>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="green-title">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="caps">Green building</span><h2 id="green-title">designed to perform</h2></div></div>
+      <div class="green">
+        <ul class="green-list">
+          <li><b>Passive cooling</b><span>Deep roofs, cross-ventilation, daylight</span></li>
+          <li><b>Water</b><span>Rainwater harvesting, waterless compost toilets</span></li>
+          <li><b>Low-carbon materials</b><span>Treated local bamboo instead of steel and concrete where it works</span></li>
+          <li><b>Resilience</b><span>Detailed for typhoons, termites and humidity</span></li>
+        </ul>
+        <div class="green-std">
+          <span class="caps">Standards we work with</span>
+          <ul>
+            <li><b>ISO 22156</b><span>Bamboo structural design</span></li>
+            <li><b>Davao City Green Building Ordinance</b><span>Helped shape it through UAP Davao</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">The material</span><h2 id="how-title">bamboo, done properly</h2></div>
+      </div>
+      <div class="how">
+        <div class="steps">
+          <div class="step"><div class="n">1</div><div><h3>source</h3><p>Mature culms from Samal Island.</p></div></div>
+          <div class="step"><div class="n">2</div><div><h3>treat</h3><p>Borax–boric acid hot tank, against termites and rot.</p></div></div>
+          <div class="step"><div class="n">3</div><div><h3>design</h3><p>Detailed around what bamboo can do.</p></div></div>
+          <div class="step"><div class="n">4</div><div><h3>build &amp; train</h3><p>With local craftspeople.</p></div></div>
+        </div>
+        <aside class="spec" aria-label="Treated bamboo specification">
+          <h3>treated bamboo</h3>
+          <dl>
+            <dt>Species</dt><dd>Patong</dd>
+            <dt>Origin</dt><dd>Samal Island</dd>
+            <dt>Treatment</dt><dd>BBA hot tank</dd>
+            <dt>Drying</dt><dd>Air-dried</dd>
+            <dt>Max length</dt><dd>6.0 m</dd>
+            <dt>Forms</dt><dd>Poles, slats, flattened</dd>
+          </dl>
+          <p>Price list on request.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+
+<div class="view" data-view="catalogue" hidden>
+  <section class="block" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Catalogue</span><h2 id="cat-title">made on samal</h2></div>
+      </div>
+      <div id="catalogue"></div>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="community" hidden>
+  <section class="block" aria-labelledby="com-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="caps">Community</span><h2 id="com-title">design is a shared project</h2></div>
+      </div>
+      <div class="press">
+        <h3 class="com-h">publications &amp; press</h3>
+        <div class="press-list">
+          <a class="press-item" href="https://filipinaarchitect.com/kawayan-luxury-reimagined-through-sustainable-bamboo-architecture/">
+            <span class="caps">The Filipina Architect · Oct 2024</span>
+            <b>KAWAYAN: Luxury Reimagined through Sustainable Bamboo Architecture</b>
+            <span class="pd">A feature on Amanleya Resort in Cateel, Davao Oriental, and AJ’s bamboo work there. Written by Monique Rosario.</span>
+            <span class="go">Read the article →</span>
+          </a>
+          <div class="press-item">
+            <span class="caps">UAP Davao Chapter · Feb 2024</span>
+            <b>Balai Dabaw Magazine</b>
+            <span class="pd">The UAP Davao Chapter publication.</span>
+          </div>
+          <a class="press-item" href="#p-fishscapes">
+            <span class="caps">UP Mindanao · May 2018</span>
+            <b>Fishscapes: Establishing the Sense of Place and Local Identity in the Panabo Mariculture Park</b>
+            <span class="pd">Undergraduate thesis: urban design research for Panabo’s coast, ending in a bamboo agri-tourism proposal.</span>
+            <span class="go">See the project →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="community">
+        <div class="com-col">
+          <h3 class="com-h">events organized</h3>
+          <ul class="com-list">
+            <li><span class="yr">Oct 2026</span><div><b>World Architecture Day, Area D (Mindanao)</b><span>Area coordinator, UAP</span></div></li>
+            <li><span class="yr">Oct 2026</span><div><b>Davao Design Week</b><span>Theme direction and thesis symposium</span></div></li>
+            <li><span class="yr">Jun 2026</span><div><b>Green Building Ordinance forum</b><span>All UAP chapters in Davao</span></div></li>
+            <li><span class="yr">2015–17</span><div><b>Tinukib</b><span>Mindanao-wide design competition</span></div></li>
+            <li><span class="yr">2016</span><div><b>House of Hope outreach</b><span>For children with cancer, SPMC</span></div></li>
+            <li><span class="yr">2014–18</span><div><b>UAP events</b><span>Organizing committee</span></div></li>
+          </ul>
+        </div>
+        <div class="com-col">
+          <h3 class="com-h">talks &amp; mentoring</h3>
+          <ul class="com-list">
+            <li><span class="yr">2026</span><div><b>Speaker on bamboo architecture</b><span>UAP Graduate Auxiliary (UAPGA).</span></div></li>
+            <li><span class="yr">Now</span><div><b>Resource person, bamboo design and products</b><span>Department of Trade and Industry, Davao Region.</span></div></li>
+            <li><span class="yr">2015–17</span><div><b>Resource speaker and design mentor, Tinukib</b><span>Architecture Student Council, UP Mindanao.</span></div></li>
+          </ul>
+        </div>
+        <div class="com-col">
+          <h3 class="com-h">workshops &amp; trainings attended</h3>
+          <ul class="com-list">
+            <li><span class="yr">Nov 2026</span><div><b>Malikhaing Pinoy Masterclass</b><span>Jewelry design.</span></div></li>
+            <li><span class="yr">Oct 2026</span><div><b>ISO 22156 bamboo structural design training</b><span>Region XI nominee</span></div></li>
+            <li><span class="yr">2023–24</span><div><b>Obra Design Masterclass</b><span>DTI-PTTC, mentored by Vito Selma</span></div></li>
+            <li><span class="yr">2021</span><div><b>Bamboo Bootcamp, now Hayag Farm School</b><span>Baganihan, Davao City</span></div></li>
+            <li><span class="yr">2019</span><div><b>Green Village, Bali</b><span>Bamboo architecture workshop.</span></div></li>
+          </ul>
+        </div>
+        <div class="com-col">
+          <h3 class="com-h">advocacy &amp; community</h3>
+          <ul class="com-list">
+            <li><span class="yr">2024–now</span><div><b>Director, UAP Davao Chapter</b><span>Education, Resilient Architects, External Affairs</span></div></li>
+            <li><span class="yr">Now</span><div><b>Chair, CSO Committee, UAP Davao</b><span>Civil society in city government</span></div></li>
+            <li><span class="yr">2025–now</span><div><b>City Development Council, Davao City</b><span>CSO rep, Project Monitoring Committee</span></div></li>
+            <li><span class="yr">2025–now</span><div><b>Committee on Environment and Ecology</b><span>UAP Commission on Governmental &amp; External Affairs.</span></div></li>
+            <li><span class="yr">Now</span><div><b>Davao regional bamboo council</b><span>DTI-linked industry council, Region XI.</span></div></li>
+            <li><span class="yr">2018</span><div><b>Research staff, Palafox</b><span>Reef-to-ridge study of Samal</span></div></li>
+            <li><span class="yr">2016</span><div><b>Mindanao Studies outreach</b><span>Bagobo-Klata and Kagan communities</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="field">
+        <div class="field-grid">
+          <img src="img/field-1.jpg" alt="AJ with a training group at Kawayan Collective" loading="lazy">
+          <img src="img/field-2.jpg" alt="Bamboo Bootcamp trainees with a bamboo structure" loading="lazy">
+          <img src="img/field-3.jpg" alt="AJ at Green Village, Bali" loading="lazy">
+          <img src="img/field-4.jpg" alt="Building a bamboo frame on site" loading="lazy">
+        </div>
+        <figcaption>In the field: trainings and builds with Green Village, Bamboo Bootcamp (now Hayag Farm School) and Kawayan Collective.</figcaption>
+      </figure>
+
+      <div class="talks">
+        <div>
+          <span class="caps">Talks &amp; press</span>
+          <h3>speaking on bamboo</h3>
+          <p>For talks, workshops and interviews.</p>
+        </div>
+        <a class="btn solid" href="#start" data-pick="Talk, workshop or press request">Invite AJ to speak</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="start" hidden>
+  <section class="block start" aria-labelledby="start-title">
+    <div class="wrap start-grid">
+      <div class="start-info">
+        <span class="caps">Start a project</span>
+        <h2 id="start-title">tell us about your site</h2>
+        <p>Rough answers are fine.</p>
+        <dl class="reach">
+          <div><dt>Phone</dt><dd><a href="tel:+639177039040">+63 917 703 9040</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:atverga@gmail.com">atverga@gmail.com</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://facebook.com/AWSM.plus">fb.com/AWSM.plus</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/angelica-jem-verga/">linkedin.com/in/angelica-jem-verga</a></dd></div>
+          <div><dt>Studio</dt><dd>Prk. 3, Brgy. Kinawitnon, Babak District, Island Garden City of Samal, Davao del Norte, Philippines 8119</dd></div>
+        </dl>
+      </div>
+      <form class="brief" id="brief" novalidate>
+        <div class="row2">
+          <label for="b-name">Your name<input id="b-name" name="name" autocomplete="name" required></label>
+          <label for="b-contact">Mobile or email<input id="b-contact" name="contact" autocomplete="email" required></label>
+        </div>
+        <label for="b-type">What are you building?
+          <select id="b-type" name="type">
+            <option>House or villa</option><option>Resort or hospitality</option><option>Café, bar or restaurant</option>
+            <option>Farm or community building</option><option>Commercial interior or fit-out</option>
+            <option>Pavilion, shed or installation</option><option>Furniture</option><option>Treated bamboo supply</option>
+            <option>Talk, workshop or press request</option><option>Something else</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label for="b-loc">Site location<input id="b-loc" name="location" placeholder="e.g. Babak, Samal"></label>
+          <label for="b-area">Lot or floor area<input id="b-area" name="area" placeholder="e.g. 300 sqm"></label>
+        </div>
+        <fieldset>
+          <legend>Which stages do you need?</legend>
+          <div class="checks" id="b-stages"></div>
+        </fieldset>
+        <div class="row2">
+          <label for="b-budget">Budget range
+            <select id="b-budget" name="budget"><option>Not sure yet</option><option>Under ₱1M</option><option>₱1M – ₱3M</option><option>₱3M – ₱10M</option><option>Over ₱10M</option></select>
+          </label>
+          <label for="b-time">When do you want to start?
+            <select id="b-time" name="timeline"><option>Just exploring</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option></select>
+          </label>
+        </div>
+        <label for="b-msg">Anything else?<textarea id="b-msg" name="message" rows="4" placeholder="Your idea, the feel you want, photos you can send later…"></textarea></label>
+        <p class="err" id="b-err" role="alert"></p>
+        <button class="btn solid" type="submit">Prepare my message</button>
+        <div class="out" id="b-out" hidden>
+          <h3>your message is ready</h3>
+          <pre id="b-text"></pre>
+          <div class="out-actions">
+            <button class="btn solid" type="button" id="b-copy">Copy message</button>
+            <a class="btn ghost" id="b-mail" href="mailto:atverga@gmail.com">Open in email</a>
+            <a class="btn ghost" href="https://m.me/AWSM.plus">Messenger</a>
+          </div>
+          <p class="hint" id="b-hint">Copy it, then paste into Messenger, Viber or a text to +63 917 703 9040.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="view" data-view="project" hidden>
+  <section class="block proj-page" aria-live="polite"><div class="wrap" id="project-page"></div></section>
+</div>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lb-img" alt="">
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photo">›</button>
+  <span class="lb-count" id="lb-count"></span>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img class="logo logo-foot" src="img/logo-ink.png" alt="AWSM+ Design Studio">
+    <nav class="foot-nav" aria-label="Footer"><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#catalogue">Catalogue</a><a href="#community">Community</a><a href="#about">About</a><a href="#start">Start a project</a></nav>
+    <span>© 2026 AWSM+ Design Studio · Island Garden City of Samal</span>
+  </div>
+</footer>
+
+<script>
+const GROUPS = [
+  {id:"awsm", name:"AWSM+ projects", note:"Designed and delivered by AWSM+"},
+  {id:"kc", name:"With Kawayan Collective", note:"As bamboo architect at Kawayan Collective"},
+  {id:"hayag", name:"With Bamboo Bootcamp", note:"Now Hayag Farm School · trainings and builds, 2021"},
+  {id:"early", name:"Earlier work", note:"UP Mindanao thesis, and ANCJ Architecture in Makati"}
+];
+const BY = {awsm:"AWSM+", kc:"Kawayan Collective (former employer)", hayag:"Bamboo Bootcamp, now Hayag Farm School", early:"Before AWSM+"};
+const PROJECTS = [
+  {g:"awsm", name:"Bambreeza", t:"installations", where:"Ayala Malls Abreeza, Davao City", yr:"2025", scope:"Bamboo art & shed installation, with roof deck design", f:"furniture", top:true,
+   desc:"A bamboo art shed in the heart of Abreeza, plus a roof deck design.",
+   parts:[
+     {name:"Bamboo art & shed installation", yr:"Dec 2025", note:"Ayala Malls Abreeza", key:"bambreeza"},
+     {name:"Roof deck revitalization", yr:"Design", note:"Shaded bamboo pavilions and planted seating", key:"bambreeza-roof-deck"}
+   ]},
+  {g:"awsm", name:"Flow Forest Farm", t:"community", where:"Baguio District, Davao City", yr:"2025–26", scope:"Farm buildings: yoga shala, deli and compost toilet", f:"design",
+   desc:"Bamboo buildings for a forest farm in the hills of Davao City.",
+   parts:[
+     {name:"Yoga shala", yr:"2025", note:"Schematic design and permit drawings", pics:["flow-forest-yoga-1.jpg","flow-forest-yoga-3.jpg","flow-forest-yoga-4.jpg","flow-forest-yoga-5.jpg","flow-forest-yoga-7.jpg","flow-forest-yoga-8.jpg","flow-forest-shed-1.jpg"]},
+     {name:"Compost toilet", yr:"2025–26", note:"Special project", desc:"A waterless toilet for a watershed site near the Tamugan River. A special project with the owner, with possible DOST support.", pics:["flow-forest-toilet-1.jpg"]},
+     {name:"Deli", yr:"2025", note:"Construction drawings"}
+   ]},
+  {g:"awsm", name:"Tropical Kanakbai Villas", t:"hospitality", where:"Dahican, Mati City, Davao Oriental", yr:"2026", scope:"Drawing production: four villas, reception and staff house", f:"design", role:"Architect, drawing production",
+   desc:"Four beach villas and a reception at Dahican. AWSM+ produced the full drawing set.",
+   pics:["kanakbai-4.jpg","kanakbai-1.jpg","kanakbai-2.jpg","kanakbai-3.jpg","kanakbai-5.jpg"]},
+  {g:"awsm", name:"Abreeza Admin Office Renovation", t:"interiors", where:"Ayala Malls Abreeza, Davao City", yr:"2025–26", scope:"Admin office & reception renovation", f:"design",
+   desc:"A lighter, warmer admin office for Abreeza, with Pamonric.",
+   parts:[
+     {name:"Office concept", yr:"Nov 2025", note:"Proposed design for the whole floor", pics:["abreeza-office-proposed-1.jpg","abreeza-office-proposed-2.jpg"]},
+     {name:"Office partitions", yr:"2026", note:"Black powder-coated frames with glass", pics:["abreeza-office-partitions-new-1.jpg"]},
+     {name:"Reception area", yr:"2026", note:"Freestanding counter and stone feature wall", pics:["abreeza-office-reception-1.jpg"]}
+   ]},
+  {g:"awsm", role:"Furniture Designer", name:"Sumi Dogbed", t:"installations", where:"Philippine International Furniture Show, Cebu", yr:"2024", scope:"For Vito Selma / Stonesets International", f:"furniture", top:true, desc:"A woven pet bed from the Obra masterclass under Vito Selma. Nominated for best furniture design at PIFS."},
+  {g:"awsm", name:"Amanleya Resort", t:"hospitality", where:"Cateel, Davao Oriental", yr:"2021–23", scope:"Resort design & build: villas, café, cabanas and support buildings", f:"build", top:true,
+   desc:"A bamboo coastal resort in Cateel, designed and built over three years.",
+   press:{label:"Featured in The Filipina Architect (FA Magazine), October 2024", url:"https://filipinaarchitect.com/kawayan-luxury-reimagined-through-sustainable-bamboo-architecture/"},
+   parts:[
+     {name:"Cafe Amanleya", yr:"2023", note:"Design & build", key:"cafe-amanleya"},
+     {name:"Amanleya villas", yr:"2022", note:"Design & build", key:"amanleya"},
+     {name:"Wave Cabanas", yr:"2022", note:"Design & build", key:"wave-cabanas"},
+     {name:"Tropical Restroom", yr:"2022", note:"Design & build", key:"tropical-restroom"},
+     {name:"Bamboo Tiki Hut", yr:"2022", note:"Bamboo hut", key:"bamboo-tiki-hut"},
+     {name:"Bamboo Nest", yr:"2023", note:"Bamboo structure", key:"bamboo-nest"},
+     {name:"Bamboo Treatment Facility", yr:"2021", note:"Treatment of the resort’s bamboo", key:"bamboo-treatment-facility"},
+     {name:"Restaurant scale model", yr:"Sketch model", note:"Proposed restaurant", pics:["bamboo-studies-models-2.jpg"]}
+   ]},
+  {g:"kc", name:"Kawayan Cottage", t:"homes", where:"Agno, Pangasinan", yr:"2026", scope:"Customized bamboo cottage", f:"design", live:true},
+  {g:"kc", name:"Lapuos Beach Development", t:"hospitality", where:"San Vicente, Palawan", yr:"Concept", scope:"Proposed beach resort", f:"design"},
+  {g:"kc", name:"Finbar", t:"hospitality", where:"Dauin, Negros Oriental", yr:"2025", scope:"Design & fabrication", f:"build", top:true, desc:"A bamboo beach bar with sweeping woven seating."},
+  {g:"kc", name:"Kawayan Casitas", t:"homes", where:"Dauin, Negros Oriental", yr:"2024", scope:"Modern bamboo homes", f:"build", desc:"Kawayan Collective’s modern bamboo homes: cool, light and typhoon-ready."},
+  {g:"kc", name:"Tiny Bayani", t:"homes", where:"Palinpinon, Valencia, Negros Oriental", yr:"2024", scope:"Design development & build", f:"build"},
+  {g:"kc", name:"Baslay Duplex", t:"homes", where:"Baslay Bamboo Village, Negros Oriental", yr:"2024", scope:"Construction drawings set", f:"design"},
+  {g:"hayag", name:"Surf Tower", t:"community", where:"General Luna, Siargao", yr:"2021", scope:"Carpenter training & construction", f:"build", desc:"A bamboo surf tower in General Luna, built while training local carpenters on site."},
+  {g:"hayag", name:"Matigsalug Hall", t:"community", where:"Brgy. Baganihan, Buda", yr:"2021", scope:"Construction, February to November 2021", f:"build", desc:"A community hall for the Matigsalug tribe, built during Bamboo Bootcamp."},
+  {g:"hayag", name:"Bootcamp Villas", t:"homes", where:"Baganihan, Davao City", yr:"2021", scope:"Design development & construction", f:"build"},
+  {g:"hayag", name:"Butterfly Shed", t:"installations", where:"Baganihan, Davao City", yr:"2021", scope:"Design & construction supervision", f:"build"},
+  {g:"hayag", name:"Bellflower Pavilion", t:"installations", where:"Baganihan, Davao City", yr:"2021", scope:"Construction supervision", f:"build"},
+  {g:"hayag", name:"Bamboo Studies & Models", t:"installations", where:"Bamboo Bootcamp", yr:"2021–22", scope:"Tensegrity furniture, scale models and sculpture", f:"furniture", desc:"A tensegrity hammock, scale models and Animal Abstractions.", pics:["bamboo-studies-models-1.jpg","bamboo-studies-models-3.jpg","bamboo-studies-models-4.jpg","bamboo-studies-models-5.jpg","bamboo-studies-models-6.jpg"]},
+  {g:"early", name:"Makati Residence", t:"homes", where:"Makati City, Metro Manila", yr:"2020", scope:"Full contract documents for a high-end residence", f:"design", desc:"Contract documents for a high-end home, at ANCJ Architecture."},
+  {g:"early", name:"Fishscapes", t:"community", where:"Panabo City, Davao del Norte", yr:"2018", scope:"Architecture thesis, UP Mindanao", f:"design", desc:"Thesis: a bamboo agri-tourism park for Panabo’s coast."}
+];
+const IMAGES = {"bambreeza": ["bambreeza-1.jpg", "bambreeza-2.jpg", "bambreeza-3.jpg", "bambreeza-4.jpg"], "bambreeza-roof-deck": ["bambreeza-roof-deck-1.jpg", "bambreeza-roof-deck-2.jpg", "bambreeza-roof-deck-3.jpg"], "kawayan-cottage": ["kawayan-cottage-1.jpg", "kawayan-cottage-2.jpg", "kawayan-cottage-3.jpg"], "lapuos-beach-development": ["lapuos-beach-development-1.jpg", "lapuos-beach-development-2.jpg", "lapuos-beach-development-3.jpg", "lapuos-beach-development-4.jpg", "lapuos-beach-development-5.jpg", "lapuos-beach-development-6.jpg", "lapuos-beach-development-7.jpg", "lapuos-beach-development-8.jpg", "lapuos-beach-development-9.jpg"], "finbar": ["finbar-1.jpg", "finbar-2.jpg", "finbar-3.jpg", "finbar-4.jpg"], "tiny-bayani": ["tiny-bayani-1.jpg"], "baslay-duplex": ["baslay-duplex-1.jpg", "baslay-duplex-2.jpg"], "sumi-dogbed": ["sumi-dogbed-1.jpg", "sumi-dogbed-2.jpg", "sumi-dogbed-3.jpg", "sumi-dogbed-4.jpg"], "cafe-amanleya": ["cafe-amanleya-1.jpg", "cafe-amanleya-2.jpg", "cafe-amanleya-3.jpg", "cafe-amanleya-4.jpg", "cafe-amanleya-5.jpg"], "amanleya": ["amanleya-1.jpg", "amanleya-2.jpg", "amanleya-3.jpg"], "wave-cabanas": ["wave-cabanas-1.jpg", "wave-cabanas-2.jpg", "wave-cabanas-3.jpg", "wave-cabanas-4.jpg", "wave-cabanas-5.jpg", "wave-cabanas-6.jpg", "wave-cabanas-7.jpg", "wave-cabanas-8.jpg", "wave-cabanas-9.jpg"], "tropical-restroom": ["tropical-restroom-1.jpg", "tropical-restroom-2.jpg", "tropical-restroom-3.jpg", "tropical-restroom-4.jpg", "tropical-restroom-5.jpg", "tropical-restroom-6.jpg"], "surf-tower": ["surf-tower-1.jpg", "surf-tower-2.jpg", "surf-tower-3.jpg"], "bootcamp-villas": ["bootcamp-villas-1.jpg", "bootcamp-villas-2.jpg", "bootcamp-villas-3.jpg", "bootcamp-villas-4.jpg", "bootcamp-villas-5.jpg", "bootcamp-villas-6.jpg"], "butterfly-shed": ["butterfly-shed-1.jpg", "butterfly-shed-2.jpg"], "bellflower-pavilion": ["bellflower-pavilion-1.jpg", "bellflower-pavilion-2.jpg", "bellflower-pavilion-3.jpg", "bellflower-pavilion-4.jpg"], "fishscapes": ["fishscapes-1.jpg"], "makati-residence": ["makati-residence-1.jpg", "makati-residence-2.jpg"], "matigsalug-hall": ["matigsalug-hall-1.jpg"], "bamboo-treatment-facility": ["bamboo-treatment-facility-1.jpg", "bamboo-treatment-facility-2.jpg"], "bamboo-nest": ["bamboo-nest-1.jpg"], "bamboo-tiki-hut": ["bamboo-tiki-hut-1.jpg", "bamboo-tiki-hut-2.jpg", "bamboo-tiki-hut-3.jpg"], "bamboo-studies-models": ["bamboo-studies-models-1.jpg", "bamboo-studies-models-2.jpg", "bamboo-studies-models-3.jpg", "bamboo-studies-models-4.jpg", "bamboo-studies-models-5.jpg", "bamboo-studies-models-6.jpg"], "field": ["field-1.jpg", "field-2.jpg", "field-3.jpg", "field-4.jpg"]};
+const DIM = {"bambreeza-1.jpg": [919, 354], "bambreeza-2.jpg": [919, 290], "bambreeza-3.jpg": [322, 326], "bambreeza-4.jpg": [322, 318], "bambreeza-roof-deck-1.jpg": [685, 311], "bambreeza-roof-deck-2.jpg": [332, 423], "bambreeza-roof-deck-3.jpg": [473, 311], "kawayan-cottage-1.jpg": [859, 515], "kawayan-cottage-2.jpg": [548, 272], "kawayan-cottage-3.jpg": [548, 246], "lapuos-beach-development-1.jpg": [350, 192], "lapuos-beach-development-2.jpg": [350, 183], "lapuos-beach-development-3.jpg": [333, 184], "lapuos-beach-development-4.jpg": [220, 119], "lapuos-beach-development-5.jpg": [210, 125], "lapuos-beach-development-6.jpg": [209, 107], "lapuos-beach-development-7.jpg": [212, 104], "lapuos-beach-development-8.jpg": [170, 107], "lapuos-beach-development-9.jpg": [162, 106], "finbar-1.jpg": [576, 433], "finbar-2.jpg": [570, 427], "finbar-3.jpg": [339, 433], "finbar-4.jpg": [1335, 702], "tiny-bayani-1.jpg": [715, 450], "baslay-duplex-1.jpg": [870, 375], "baslay-duplex-2.jpg": [486, 302], "sumi-dogbed-1.jpg": [515, 567], "sumi-dogbed-2.jpg": [451, 406], "sumi-dogbed-3.jpg": [224, 280], "sumi-dogbed-4.jpg": [224, 278], "cafe-amanleya-1.jpg": [560, 412], "cafe-amanleya-2.jpg": [347, 412], "cafe-amanleya-3.jpg": [262, 408], "cafe-amanleya-4.jpg": [277, 165], "cafe-amanleya-5.jpg": [277, 232], "amanleya-1.jpg": [1007, 624], "amanleya-2.jpg": [240, 240], "amanleya-3.jpg": [240, 300], "wave-cabanas-1.jpg": [520, 297], "wave-cabanas-2.jpg": [439, 324], "wave-cabanas-3.jpg": [362, 238], "wave-cabanas-4.jpg": [239, 297], "wave-cabanas-5.jpg": [231, 297], "wave-cabanas-6.jpg": [361, 190], "wave-cabanas-7.jpg": [255, 238], "wave-cabanas-8.jpg": [236, 238], "wave-cabanas-9.jpg": [224, 224], "tropical-restroom-1.jpg": [787, 504], "tropical-restroom-2.jpg": [383, 395], "tropical-restroom-3.jpg": [431, 244], "tropical-restroom-4.jpg": [295, 355], "tropical-restroom-5.jpg": [233, 355], "tropical-restroom-6.jpg": [255, 199], "surf-tower-1.jpg": [775, 691], "surf-tower-2.jpg": [295, 337], "surf-tower-3.jpg": [189, 337], "bootcamp-villas-1.jpg": [788, 535], "bootcamp-villas-2.jpg": [380, 295], "bootcamp-villas-3.jpg": [428, 146], "bootcamp-villas-4.jpg": [202, 295], "bootcamp-villas-5.jpg": [227, 141], "bootcamp-villas-6.jpg": [201, 141], "butterfly-shed-1.jpg": [681, 694], "butterfly-shed-2.jpg": [640, 361], "bellflower-pavilion-1.jpg": [740, 594], "bellflower-pavilion-2.jpg": [572, 655], "bellflower-pavilion-3.jpg": [612, 237], "bellflower-pavilion-4.jpg": [317, 230], "fishscapes-1.jpg": [1037, 537], "makati-residence-1.jpg": [605, 315], "makati-residence-2.jpg": [814, 403], "matigsalug-hall-1.jpg": [414, 495], "bamboo-treatment-facility-1.jpg": [287, 245], "bamboo-treatment-facility-2.jpg": [255, 245], "bamboo-nest-1.jpg": [305, 246], "bamboo-tiki-hut-1.jpg": [225, 164], "bamboo-tiki-hut-2.jpg": [192, 163], "bamboo-tiki-hut-3.jpg": [225, 135], "bamboo-studies-models-1.jpg": [624, 440], "bamboo-studies-models-2.jpg": [842, 299], "bamboo-studies-models-3.jpg": [348, 450], "bamboo-studies-models-4.jpg": [326, 309], "bamboo-studies-models-5.jpg": [161, 251], "bamboo-studies-models-6.jpg": [202, 251], "field-1.jpg": [900, 729], "field-2.jpg": [802, 779], "field-3.jpg": [414, 333], "field-4.jpg": [596, 381], "kanakbai-2.jpg": [919, 883], "kanakbai-4.jpg": [1372, 611], "flow-forest-yoga-7.jpg": [1280, 720], "flow-forest-yoga-5.jpg": [1280, 720], "flow-forest-site.jpg": [1400, 1817], "flow-forest-yoga-9.jpg": [1280, 720], "kanakbai-3.jpg": [896, 883], "flow-forest-yoga-6.jpg": [1280, 720], "flow-forest-yoga-10.jpg": [1280, 720], "flow-forest-yoga-3.jpg": [1280, 720], "flow-forest-yoga-1.jpg": [1280, 720], "aj-portrait.jpg": [572, 572], "kanakbai-5.jpg": [955, 861], "flow-forest-yoga-8.jpg": [1280, 720], "flow-forest-toilet-1.jpg": [1112, 946], "flow-forest-shed-1.jpg": [1112, 946], "kanakbai-1.jpg": [954, 883], "flow-forest-yoga-4.jpg": [1280, 720], "card-front.jpg": [418, 600], "flow-forest-yoga-2.jpg": [1280, 720], "abreeza-office-reception-1.jpg": [915, 515], "abreeza-office-reception-2.jpg": [651, 360], "abreeza-office-reception-3.jpg": [651, 360], "abreeza-office-reception-4.jpg": [1209, 806], "abreeza-office-partitions-new-1.jpg": [897, 510], "abreeza-office-partitions-new-2.jpg": [672, 379], "abreeza-office-partitions-new-3.jpg": [672, 379], "abreeza-office-partitions-refurb-1.jpg": [673, 379], "abreeza-office-partitions-refurb-2.jpg": [673, 379], "abreeza-office-partitions-refurb-3.jpg": [673, 379], "abreeza-office-partitions-refurb-4.jpg": [673, 379], "abreeza-office-proposed-1.jpg": [894, 529], "abreeza-office-proposed-2.jpg": [812, 529], "abreeza-office-restroom-1.jpg": [561, 510], "abreeza-office-restroom-2.jpg": [606, 342], "abreeza-office-restroom-3.jpg": [561, 414], "abreeza-office-restroom-4.jpg": [285, 345], "abreeza-office-restroom-5.jpg": [321, 345], "abreeza-office-restroom-6.jpg": [606, 339], "abreeza-office-restroom-7.jpg": [1330, 900]};
+const partPics = pt => pt.pics || IMAGES[pt.key] || [];
+const imgs = p => p.parts ? p.parts.flatMap(partPics) : (p.pics || IMAGES[slug(p)] || []);
+const pad = n => String(n).padStart(2,'0');
+
+const slug = p => p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const CAT = {build:"Design & build", design:"Design", furniture:"Furniture & art"};
+const TYPES = {hospitality:"Hospitality", homes:"Homes", interiors:"Interiors", installations:"Installations & furniture", community:"Farms & community"};
+const feats = PROJECTS.map((p,i)=>({...p,i})).filter(p=>p.top);
+const kindOf = i => { const f=feats.findIndex(p=>p.i===i); return f>=0 ? f : i%4; };
+const LIGHT = new Set([1,2,5]);
+const bgOf = k => LIGHT.has(k) ? "var(--gold)" : "linear-gradient(200deg,var(--teal),var(--indigo) 80%)";
+
+/* index table */
+const rowHTML=(p,i)=>`
+  <tr data-f="${p.t}" data-g="${p.g}" data-href="#p-${slug(p)}">
+    <td class="no">${pad(i+1)}</td>
+    <td class="name"><a href="#p-${slug(p)}">${imgs(p)[0]?`<img class="thumb" src="img/${imgs(p)[0]}" alt="" loading="lazy">`:'<span class="thumb ph" aria-hidden="true"></span>'}<span>${p.name}</span></a></td>
+    <td class="where">${p.where}</td>
+    <td>${p.scope}</td>
+    <td class="yr"><span class="dot${p.live?' live':''}" aria-hidden="true"></span>${p.live?'Ongoing':p.yr}</td>
+  </tr>`;
+document.getElementById('index-body').innerHTML = GROUPS.map(g=>`
+  <tr class="grp" data-grp="${g.id}"><th colspan="5" scope="colgroup"><span class="gname">${g.name}</span><span class="gnote">${g.note}</span></th></tr>`+
+  PROJECTS.map((p,i)=>p.g===g.id?rowHTML(p,i):'').join('')).join('');
+document.querySelectorAll('#index-body tr[data-href]').forEach(r=>r.addEventListener('click',e=>{ if(!e.target.closest('a')) location.hash=r.dataset.href; }));
+
+document.querySelectorAll('.filters button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    const f=b.dataset.f;
+    document.querySelectorAll('#index-body tr[data-href]').forEach(r=>{r.hidden=!(f==='all'||r.dataset.f===f);});
+    document.querySelectorAll('#index-body tr.grp').forEach(h=>{h.hidden=![...document.querySelectorAll(`#index-body tr[data-g="${h.dataset.grp}"]`)].some(r=>!r.hidden);});
+  });
+});
+
+/* featured cards (home and portfolio) */
+const featHTML = feats.map((p,k)=>`
+  <a class="feat" href="#p-${slug(p)}">
+    <div class="art photo" style="--bg:${bgOf(k)}">${imgs(p)[0]?`<img src="img/${imgs(p)[0]}" alt="${p.name}" loading="lazy">`:`<canvas data-kind="${k}" aria-hidden="true"></canvas>`}<span class="yr caps">${p.yr}</span><span class="no">${pad(p.i+1)}</span></div>
+    <div class="body"><span class="where">${p.where}${p.g==="kc"?" · with Kawayan Collective":p.g==="hayag"?" · with Bamboo Bootcamp":""}</span><h3>${p.name}</h3><p>${p.desc}</p></div>
+  </a>`).join('');
+document.querySelectorAll('.featured').forEach(el=>el.innerHTML=featHTML);
+
+/* project pages */
+function partsHTML(p,G){
+  let idx=0;
+  const nav=`<nav class="parts-nav" aria-label="Parts of ${p.name}">${p.parts.map((pt,j)=>`<a href="#p-${slug(p)}" data-part="${j}">${pt.name}</a>`).join('')}</nav>`;
+  return nav+p.parts.map((pt,j)=>{const ps=partPics(pt); const html=`<section class="part" id="part-${j}"><div class="part-head"><h3>${pt.name}</h3><span>${pt.yr} · ${pt.note}</span></div>${pt.desc?`<p class="part-desc">${pt.desc}</p>`:''}
+    ${ps.length?'':'<p class="muted part-desc">Renders coming soon.</p>'}<div class="gallery">${ps.map(g=>{const i=idx++;return `<button type="button" class="zoom" data-i="${i}" aria-label="View photo ${i+1} of ${G.length} full screen"><img src="img/${g}" alt="${pt.name}, ${p.name}" loading="lazy"></button>`}).join('')}</div></section>`; return html;}).join('');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-part]'); if(!a) return; e.preventDefault(); const t=document.getElementById('part-'+a.dataset.part); if(t) t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+let CURRENT_G=[];
+function renderProject(i){
+  const p=PROJECTS[i], k=kindOf(i), n=PROJECTS.length, G=imgs(p); CURRENT_G=G;
+  const prev=PROJECTS[(i-1+n)%n], next=PROJECTS[(i+1)%n];
+  document.getElementById('project-page').innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#portfolio">Portfolio</a><span aria-hidden="true">/</span><span>${p.name}</span></nav>
+    <div class="pp-head">
+      <div><div class="where">${p.where}</div><h1>${p.name}</h1></div>
+      <p>${p.scope}${p.live?', ongoing.':', '+p.yr+'.'}</p>
+    </div>
+    <div class="pp-art${G.length?' photo':''}" style="--bg:${bgOf(k)}">${G.length?`<button type="button" class="zoom${(DIM[G[0]]?DIM[G[0]][0]:1400)<1000?' small':''}" data-i="0" aria-label="View photo 1 of ${G.length} full screen">${(DIM[G[0]]?DIM[G[0]][0]:1400)<1000?`<img class="backdrop" src="img/${G[0]}" alt="">`:''}<img src="img/${G[0]}" alt="${p.name}"></button>`:`<canvas data-kind="${k}" aria-hidden="true"></canvas>`}<span class="no">${pad(i+1)}</span></div>
+    <div class="pp-body">
+      <dl class="facts">
+        <dt>Location</dt><dd>${p.where}</dd>
+        <dt>Year</dt><dd>${p.live?'Ongoing':p.yr}</dd>
+        <dt>Scope</dt><dd>${p.scope}</dd>
+        <dt>Type</dt><dd>${TYPES[p.t]||""}</dd>
+        <dt>Delivery</dt><dd>${CAT[p.f]}</dd>
+        <dt>Delivered</dt><dd>${BY[p.g]}</dd>
+        <dt>Role</dt><dd>${p.role||"Architect"}</dd>
+      </dl>
+      <div class="pp-note">
+        ${p.desc?`<p>${p.desc}</p>`:''}
+        ${p.press?`<p class="press-note"><a href="${p.press.url}">${p.press.label} →</a></p>`:''}
+        ${G.length?'':'<p class="muted">Photos of this project are coming soon.</p>'}
+        <p class="muted">Interested in something similar? <a href="#start">Get in touch</a> and tell us about your site.</p>
+      </div>
+    </div>
+    ${p.parts?partsHTML(p,G):(G.length>1?`<div class="gallery">${G.slice(1).map((g,j)=>`<button type="button" class="zoom" data-i="${j+1}" aria-label="View photo ${j+2} of ${G.length} full screen"><img src="img/${g}" alt="${p.name}, photo ${j+2}" loading="lazy"></button>`).join('')}</div>`:'')}
+    <nav class="pager" aria-label="More projects">
+      <a href="#p-${slug(prev)}"><span class="caps">← Previous</span><b>${prev.name}</b></a>
+      <a href="#p-${slug(next)}"><span class="caps">Next →</span><b>${next.name}</b></a>
+    </nav>`;
+}
+
+
+/* packages */
+const PACKAGES=[
+ {name:"site visit & brief", p:"We walk the site with you and listen.", get:["Site inspection, photos and measurements","Your brief and wish list, written down","Scope and fee proposal"]},
+ {name:"concept design", p:"Ideas you can react to.", get:["Site plan and floor plans","3D views of the main spaces","Material direction: bamboo, mixed or concrete base"], ex:"Bambreeza"},
+ {name:"design development & costing", p:"The design, worked out and priced.", get:["Developed plans, sections and elevations","Bamboo joinery and connection details","Bill of quantities and cost estimate"]},
+ {name:"permit & construction drawings", p:"Drawings the building official and builder can use.", get:["Signed and sealed building permit set","Construction drawings for the builder","Coordination with engineers"]},
+ {name:"construction", p:"We build what we draw.", get:["Treated bamboo from our Samal stock","Skilled bamboo crew, trained on site","Construction supervision"], ex:"Amanleya Resort"},
+ {name:"handover & care", p:"So the bamboo lasts.", get:["Final walkthrough and punch list","Care guide for your bamboo","Advice on inspection and re-coating"]}
+];
+const PCOL=["var(--gold)","var(--teal)","var(--indigo)","var(--gold)","var(--teal)","var(--indigo)"];
+document.getElementById('packages').innerHTML=PACKAGES.map((k,i)=>{
+  const ex=k.ex?PROJECTS.find(p=>p.name===k.ex):null;
+  return `<li class="pkg" style="--c:${PCOL[i]}"><span class="st">Stage ${i+1}</span><h3>${k.name}</h3>
+    <ul>${k.get.map(g=>`<li>${g}</li>`).join('')}</ul>
+    ${ex?`<a class="ex" href="#p-${slug(ex)}">See example: ${ex.name} →</a>`:''}</li>`;}).join('');
+document.getElementById('b-stages').innerHTML=["Full design-build",...PACKAGES.map(k=>k.name[0].toUpperCase()+k.name.slice(1))]
+  .map((t,i)=>`<label for="st-${i}"><input type="checkbox" id="st-${i}" value="${t}">${t}</label>`).join('');
+
+/* catalogue */
+const CATALOGUE=[
+ {group:"treated bamboo", items:[
+   {name:"Round poles", k:1, badge:"In stock", p:"For posts, beams and rafters.", spec:["Patong","Up to 6 m","BBA treated","Air-dried"], type:"Treated bamboo supply"},
+   {name:"Bamboo slats", k:4, badge:"In stock", p:"For screens, ceilings and cladding.", spec:["Patong","BBA treated","Cut to order"], type:"Treated bamboo supply"},
+   {name:"Flattened bamboo", k:5, badge:"In stock", p:"For walls and partitions.", spec:["Patong","BBA treated","Air-dried"], type:"Treated bamboo supply"}]},
+ {group:"furniture & installations", items:[
+   {name:"Custom furniture", k:6, img:"sumi-dogbed-1.jpg", badge:"Made to order", p:"Beds, benches, tables and built-ins, made to fit.", spec:["Bamboo","Wood","Repurposed materials"], type:"Furniture"},
+   {name:"Art & installations", k:0, img:"bambreeza-2.jpg", badge:"Made to order", p:"Sheds, art pieces and event installations.", spec:["Malls","Events","Resorts"], type:"Pavilion, shed or installation"}]},
+ {group:"workshops & consultancy", items:[
+   {name:"Bamboo workshops", k:3, img:"field-1.jpg", badge:"By arrangement", p:"Treatment, joinery and design, hands-on.", spec:["On site","Groups"], type:"Talk, workshop or press request"},
+   {name:"Design consultancy", k:2, badge:"By arrangement", p:"Bamboo structures and green building advice.", spec:["Bamboo","Green building"], type:"Something else"}]}
+];
+document.getElementById('catalogue').innerHTML=CATALOGUE.map(g=>`
+  <div class="cat-group"><h3>${g.group}</h3><div class="items">${g.items.map(it=>`
+    <article class="item">
+      <div class="art${it.img?' photo':''}" style="--bg:${bgOf(it.k)}">${it.img?`<img src="img/${it.img}" alt="" loading="lazy">`:`<canvas data-kind="${it.k}" aria-hidden="true"></canvas>`}<span class="badge2">${it.badge}</span></div>
+      <div class="body"><h4>${it.name}</h4><p>${it.p}</p><div class="spec2">${it.spec.map(x=>`<span>${x}</span>`).join('')}</div>
+      <a class="btn solid" href="#start" data-pick="${it.type}" data-note="Enquiry: ${it.name}">Enquire</a></div>
+    </article>`).join('')}</div></div>`).join('');
+
+/* start a project form */
+let pending=null;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]'); if(a) pending={type:a.dataset.pick,note:a.dataset.note||''};});
+function applyPending(){
+  if(!pending) return;
+  const sel=document.getElementById('b-type');
+  if([...sel.options].some(o=>o.text===pending.type)) sel.value=pending.type;
+  const msg=document.getElementById('b-msg');
+  if(pending.note && !msg.value.includes(pending.note)) msg.value = pending.note + (msg.value? '\n'+msg.value : '');
+  pending=null;
+}
+const form=document.getElementById('brief');
+const DKEY='awsm-brief';
+try{const d=JSON.parse(localStorage.getItem(DKEY)||'null'); if(d){for(const [k,v] of Object.entries(d)){const el=form.elements[k]; if(el&&typeof v==='string') el.value=v;}}}catch(e){}
+form.addEventListener('input',()=>{try{const d={};['name','contact','type','location','area','budget','timeline','message'].forEach(k=>d[k]=form.elements[k].value);localStorage.setItem(DKEY,JSON.stringify(d));}catch(e){}});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=k=>form.elements[k].value.trim();
+  const err=document.getElementById('b-err');
+  if(!v('name')||!v('contact')){err.textContent='Please add your name and a mobile number or email so we can reply.';(v('name')?form.elements.contact:form.elements.name).focus();return;}
+  err.textContent='';
+  const stages=[...document.querySelectorAll('#b-stages input:checked')].map(i=>i.value);
+  const text=[
+    "Hi AWSM+, I'd like to start a project.","",
+    "Name: "+v('name'),"Contact: "+v('contact'),"Project: "+v('type'),
+    v('location')&&"Location: "+v('location'), v('area')&&"Area: "+v('area'),
+    stages.length&&"Stages needed: "+stages.join(', '),
+    "Budget: "+v('budget'),"Timeline: "+v('timeline'),
+    v('message')&&"\n"+v('message')
+  ].filter(Boolean).join('\n');
+  document.getElementById('b-text').textContent=text;
+  document.getElementById('b-mail').href='mailto:atverga@gmail.com?subject='+encodeURIComponent('Project enquiry: '+v('type'))+'&body='+encodeURIComponent(text);
+  const out=document.getElementById('b-out'); out.hidden=false; out.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+document.getElementById('b-copy').addEventListener('click',async()=>{
+  const hint=document.getElementById('b-hint');
+  try{await navigator.clipboard.writeText(document.getElementById('b-text').textContent);hint.textContent='Copied. Paste it into Messenger, Viber, email or a text to +63 917 703 9040.';}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('b-text'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);hint.textContent='Your browser blocked copying. The message is selected: press copy, or long-press on a phone.';}
+});
+
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setup(c){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height];}
+
+/* featured art: bamboo line drawings in the card's duotone */
+function drawFeat(c){
+  const [x,W,H]=setup(c); const k=+c.dataset.kind; const light=LIGHT.has(k);
+  x.clearRect(0,0,W,H); x.lineCap='round';
+  x.strokeStyle= light? 'rgba(31,31,82,.45)':'rgba(255,255,255,.55)';
+  // half-disc frame like the card
+  x.save(); x.beginPath(); x.arc(W*0.18,H*0.5,H*0.62,-Math.PI/2,Math.PI/2); x.lineWidth=2; x.stroke(); x.restore();
+  if(k===0){ // shed: arched ribs
+    for(let i=0;i<9;i++){x.lineWidth=3;x.beginPath();const s=W*(0.1+i*0.08);x.moveTo(s,H);x.quadraticCurveTo(s+W*0.18,H*(0.05+i*0.02),s+W*0.36,H);x.stroke();}
+  } else if(k===1){ // bar: counter + poles
+    for(let i=0;i<12;i++){x.lineWidth=4;const px=W*(0.08+i*0.075);x.beginPath();x.moveTo(px,H*0.25);x.lineTo(px,H);x.stroke();}
+    x.lineWidth=6;x.beginPath();x.moveTo(0,H*0.62);x.lineTo(W,H*0.62);x.stroke();
+    x.lineWidth=3;x.beginPath();x.moveTo(0,H*0.25);x.lineTo(W*0.5,H*0.05);x.lineTo(W,H*0.25);x.stroke();
+  } else if(k===2){ // casitas: little roofs
+    for(let i=0;i<4;i++){const cx=W*(0.15+i*0.23), b=H*0.9, w=W*0.18; x.lineWidth=3;
+      x.beginPath();x.moveTo(cx-w/2,b);x.lineTo(cx-w/2,b-H*0.3);x.lineTo(cx,b-H*0.62);x.lineTo(cx+w/2,b-H*0.3);x.lineTo(cx+w/2,b);x.stroke();
+      for(let j=1;j<5;j++){x.lineWidth=1.5;x.beginPath();x.moveTo(cx-w/2+j*w/5,b);x.lineTo(cx-w/2+j*w/5,b-H*0.3);x.stroke();}}
+  } else if(k===3){ // tower: tall braced frame
+    const cx=W*0.62; x.lineWidth=4;
+    x.beginPath();x.moveTo(cx-W*0.1,H);x.lineTo(cx-W*0.04,H*0.12);x.moveTo(cx+W*0.1,H);x.lineTo(cx+W*0.04,H*0.12);x.stroke();
+    for(let j=0;j<6;j++){const y=H*(0.2+j*0.14),off=W*(0.04+j*0.011);x.lineWidth=2.5;x.beginPath();x.moveTo(cx-off,y);x.lineTo(cx+off,y);x.lineTo(cx-off-W*0.006,y+H*0.14);x.stroke();}
+    x.lineWidth=3;x.beginPath();x.moveTo(cx-W*0.12,H*0.14);x.lineTo(cx,H*0.02);x.lineTo(cx+W*0.12,H*0.14);x.closePath();x.stroke();
+  } else if(k===4){ // slats: stacked strips
+    for(let j=0;j<9;j++){const y=H*(0.18+j*0.08);x.lineWidth=H*0.035;x.beginPath();x.moveTo(W*(0.38+(j%2)*0.04),y);x.lineTo(W*0.92,y);x.stroke();}
+  } else if(k===5){ // flattened boards: wide panels with grain
+    for(let j=0;j<4;j++){const x0=W*(0.4+j*0.13),w=W*0.11;x.lineWidth=2.5;x.strokeRect(x0,H*0.16,w,H*0.7);
+      x.lineWidth=1;for(let g=1;g<5;g++){x.beginPath();x.moveTo(x0+g*w/5,H*0.18);x.lineTo(x0+g*w/5+2,H*0.84);x.stroke();}}
+  } else { // furniture: bamboo bench
+    const y=H*0.55; x.lineWidth=5;
+    x.beginPath();x.moveTo(W*0.36,y);x.lineTo(W*0.9,y);x.stroke();
+    x.lineWidth=3;x.beginPath();x.moveTo(W*0.36,y-H*0.05);x.lineTo(W*0.9,y-H*0.05);x.stroke();
+    x.lineWidth=4;[[0.4,0.46],[0.86,0.8]].forEach(([a,b])=>{x.beginPath();x.moveTo(W*a,y);x.lineTo(W*b,H*0.88);x.moveTo(W*b,y);x.lineTo(W*a,H*0.88);x.stroke();});
+    x.lineWidth=3;x.beginPath();x.moveTo(W*0.36,y-H*0.05);x.quadraticCurveTo(W*0.38,H*0.2,W*0.5,H*0.22);x.lineTo(W*0.9,H*0.22);x.stroke();
+  }
+}
+
+/* hero: palm fronds in the bowl, after the card's back */
+const fr=document.getElementById('fronds');
+function drawFronds(){
+  const [x,W,H]=setup(fr); x.clearRect(0,0,W,H); x.lineCap='round';
+  const frond=(bx,by,ang,len,alpha)=>{
+    x.save();x.translate(bx,by);x.rotate(ang);x.strokeStyle=`rgba(255,255,255,${alpha})`;
+    x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*0.5,-len*0.12,len,0);x.stroke();
+    for(let t=0.12;t<1;t+=0.07){const px=len*t,py=-len*0.12*4*t*(1-t)*0.5,l=len*0.22*(1-t*0.6);
+      x.lineWidth=1.2;x.beginPath();x.moveTo(px,py);x.lineTo(px+l*0.5,py-l);x.moveTo(px,py);x.lineTo(px+l*0.5,py+l);x.stroke();}
+    x.restore();};
+  frond(W*0.08,H*0.95,-1.0,W*0.32,.22);
+  frond(W*0.18,H*1.0,-1.35,W*0.36,.16);
+  frond(W*0.92,H*0.95,-2.1,W*0.32,.22);
+  frond(W*0.82,H*1.0,-1.8,W*0.36,.16);
+  frond(W*0.3,H*0.9,-0.6,W*0.22,.12);
+  frond(W*0.7,H*0.9,-2.55,W*0.22,.12);
+}
+function drawAll(){
+  const v=document.querySelector('.view:not([hidden])');
+  if(v && v.dataset.view==='home' && fr) drawFronds();
+  if(v) v.querySelectorAll('canvas[data-kind]').forEach(drawFeat);
+}
+
+
+/* project map */
+const HUBS={
+  davao:{name:"Davao City & Samal", lat:7.15, lon:125.55, off:[-34,44]},
+  cateel:{name:"Cateel, Davao Oriental", lat:7.79, lon:126.45, off:[46,-40]},
+  mati:{name:"Dahican, Mati City", lat:6.93, lon:126.27, off:[30,30]},
+  negros:{name:"Dauin & Valencia, Negros Oriental", lat:9.2, lon:123.25},
+  siargao:{name:"General Luna, Siargao", lat:9.78, lon:126.16},
+  cebu:{name:"Cebu", lat:10.32, lon:123.9},
+  palawan:{name:"San Vicente, Palawan", lat:10.53, lon:119.25},
+  pangasinan:{name:"Agno, Pangasinan", lat:16.12, lon:119.8},
+  makati:{name:"Makati, Metro Manila", lat:14.55, lon:121.03}
+};
+const hubOf=p=>{const w=p.where;
+  if(/Cateel/.test(w))return'cateel'; if(/Mati|Dahican/.test(w))return'mati'; if(/Baganihan|Buda/.test(w))return'davao';
+  if(/Davao City|Panabo|Samal/.test(w))return'davao'; if(/Negros/.test(w))return'negros';
+  if(/Siargao/.test(w))return'siargao'; if(/Cebu/.test(w))return'cebu'; if(/Palawan/.test(w))return'palawan';
+  if(/Pangasinan/.test(w))return'pangasinan'; if(/Makati/.test(w))return'makati'; return p.g==='hayag'?'davao':null;};
+const LAND=[
+ [[120.6,18.5],[121.0,18.6],[121.6,18.4],[122.2,18.5],[122.3,17.8],[122.5,17.1],[122.2,16.5],[121.6,15.9],[121.6,15.3],[121.4,14.6],[121.7,14.2],[122.0,14.0],[122.6,14.3],[122.9,14.1],[123.3,13.9],[123.9,13.8],[124.1,13.0],[124.2,12.6],[123.9,12.7],[123.4,13.1],[123.1,13.5],[122.7,13.3],[122.4,13.9],[121.8,13.8],[121.4,13.6],[120.9,13.8],[120.6,14.2],[120.9,14.6],[120.6,14.8],[120.2,14.9],[120.0,15.4],[119.8,16.1],[120.3,16.6],[120.4,17.5],[120.5,18.1]],
+ [[120.4,13.5],[121.0,13.6],[121.5,13.2],[121.3,12.4],[121.0,12.2],[120.7,12.6],[120.4,13.1]],
+ [[117.2,8.4],[117.8,8.6],[118.5,9.3],[119.0,9.8],[119.6,10.5],[119.6,11.2],[119.3,11.4],[118.9,10.6],[118.3,9.9],[117.6,9.1],[117.1,8.6]],
+ [[121.9,11.9],[122.6,11.6],[123.1,11.0],[122.6,10.6],[122.0,10.5],[121.9,11.0],[121.9,11.5]],
+ [[122.9,10.9],[123.5,10.9],[123.3,10.0],[123.2,9.1],[122.9,9.2],[122.5,9.9],[122.8,10.4]],
+ [[123.9,11.2],[124.05,11.0],[123.9,10.5],[123.6,9.8],[123.35,9.45],[123.4,9.9],[123.7,10.5]],
+ [[123.8,10.1],[124.4,10.1],[124.6,9.8],[124.1,9.6],[123.8,9.7]],
+ [[124.3,11.5],[124.9,11.4],[125.0,10.8],[125.2,10.3],[124.9,10.0],[124.7,10.3],[124.4,10.9]],
+ [[124.3,12.5],[125.2,12.5],[125.7,11.9],[125.5,11.1],[125.0,11.2],[124.6,11.6],[124.3,12.1]],
+ [[123.2,12.3],[123.8,12.4],[124.0,12.0],[123.6,11.9]],
+ [[122.05,6.9],[122.15,7.6],[122.5,8.0],[123.0,8.4],[123.5,8.65],[123.8,8.3],[124.2,8.2],[124.25,8.5],[124.7,8.55],[125.0,9.0],[125.5,9.3],[125.5,9.8],[125.9,9.65],[126.2,9.2],[126.35,8.5],[126.55,7.9],[126.4,7.6],[126.2,6.9],[126.15,6.3],[125.95,6.8],[125.85,7.35],[125.7,7.45],[125.62,7.1],[125.4,6.75],[125.45,6.0],[125.25,5.8],[125.15,6.1],[124.6,6.0],[124.2,6.4],[124.05,7.0],[123.75,7.7],[123.45,7.4],[122.95,7.5],[122.6,7.1]],
+ [[125.62,7.18],[125.75,7.2],[125.83,7.05],[125.72,6.95],[125.62,7.05]],
+ [[126.0,9.95],[126.15,9.95],[126.18,9.75],[126.05,9.7]],
+ [[121.9,6.7],[122.2,6.7],[122.1,6.45],[121.85,6.5]]
+];
+const MX=v=>(v-116.6)*52, MY=v=>(19.2-v)*52;
+const GCOL={awsm:'var(--teal)',kc:'var(--gold)',hayag:'var(--indigo)',early:'var(--muted)'};
+function drawMap(){
+  const svg=document.getElementById('ph-map'); if(!svg) return;
+  const byHub={}; PROJECTS.forEach((p,i)=>{const h=hubOf(p); if(h)(byHub[h]=byHub[h]||[]).push(i);});
+  const land=LAND.map(poly=>`<path class="land" d="M${poly.map(([x,y])=>MX(x).toFixed(1)+','+MY(y).toFixed(1)).join('L')}Z"/>`).join('');
+  const hubs=Object.entries(byHub).sort((a,b)=>b[1].length-a[1].length).map(([k,ids])=>{
+    const h=HUBS[k], px=MX(h.lon), py=MY(h.lat), o=h.off||[0,0], x=px+o[0], y=py+o[1], r=10+Math.sqrt(ids.length)*7;
+    const lead=h.off?`<line class="lead" x1="${px}" y1="${py}" x2="${x}" y2="${y}"/><circle class="pt" cx="${px}" cy="${py}" r="3"/>`:'';
+    // ring segments by group share
+    const counts={}; ids.forEach(i=>counts[PROJECTS[i].g]=(counts[PROJECTS[i].g]||0)+1);
+    let a0=-Math.PI/2, arcs='';
+    Object.entries(counts).forEach(([g,c])=>{const a1=a0+2*Math.PI*c/ids.length, R=r+4, large=(a1-a0)>Math.PI?1:0;
+      if(c===ids.length) arcs+=`<circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${GCOL[g]}" stroke-width="4"/>`;
+      else arcs+=`<path d="M${x+R*Math.cos(a0)},${y+R*Math.sin(a0)}A${R},${R} 0 ${large} 1 ${x+R*Math.cos(a1)},${y+R*Math.sin(a1)}" fill="none" stroke="${GCOL[g]}" stroke-width="4"/>`;
+      a0=a1;});
+    return `<g class="hub" data-hub="${k}" tabindex="0" role="button" aria-label="${h.name}: ${ids.length} project${ids.length>1?'s':''}">
+      ${lead}<circle class="halo" cx="${x}" cy="${y}" r="${r+12}"/>${arcs}<circle class="dot" cx="${x}" cy="${y}" r="${r}"/>
+      <text x="${x}" y="${y}" class="cnt">${ids.length}</text></g>`;}).join('');
+  const studio=`<g class="studio-pin" aria-hidden="true"><circle cx="${MX(125.71)}" cy="${MY(7.08)}" r="3.5"/><text x="${MX(125.71)+30}" y="${MY(7.08)+4}" style="text-anchor:start">studio</text></g>`;
+  const labels=[["luzon",121.3,16.9],["visayas",123.0,11.9],["mindanao",124.4,7.95],["palawan",118.0,10.0]].map(([t,lo,la])=>`<text class="region" x="${MX(lo)}" y="${MY(la)}">${t}</text>`).join('');
+  svg.innerHTML=`<rect class="sea" x="0" y="0" width="600" height="760" rx="28"/>${land}${labels}${hubs}${studio}`;
+  svg.querySelectorAll('.hub').forEach(g=>{
+    const go=()=>showHub(g.dataset.hub,byHub);
+    g.addEventListener('click',go); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  showHub(Object.entries(byHub).sort((a,b)=>b[1].length-a[1].length)[0][0],byHub);
+}
+function showHub(k,byHub){
+  document.querySelectorAll('#ph-map .hub').forEach(g=>g.classList.toggle('on',g.dataset.hub===k));
+  const ids=byHub[k];
+  document.getElementById('hub-panel').innerHTML=`<span class="caps">Project hub</span><h4>${HUBS[k].name}</h4>
+    <p class="hub-count">${ids.length} project${ids.length>1?'s':''}</p>
+    <ul>${ids.map(i=>{const p=PROJECTS[i];return `<li><a href="#p-${slug(p)}">${imgs(p)[0]?`<img src="img/${imgs(p)[0]}" alt="" loading="lazy">`:'<span class="ph"></span>'}<span><b>${p.name}</b><small><i class="lg ${p.g}"></i>${p.live?'Ongoing':p.yr} · ${p.scope}</small></span></a></li>`}).join('')}</ul>`;
+}
+drawMap();
+
+/* lightbox */
+const LB=document.getElementById('lightbox'), LBI=document.getElementById('lb-img');
+let lbIdx=0, lbLast=null;
+function lbShow(i){ const n=CURRENT_G.length; lbIdx=(i+n)%n; LBI.src='img/'+CURRENT_G[lbIdx]; LBI.alt='Photo '+(lbIdx+1)+' of '+n; document.getElementById('lb-count').textContent=(lbIdx+1)+' / '+n; }
+function lbOpen(i){ lbLast=document.activeElement; lbShow(i); LB.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lb-close').focus(); }
+function lbClose(){ LB.hidden=true; document.body.style.overflow=''; if(lbLast) lbLast.focus(); }
+document.addEventListener('click',e=>{ const z=e.target.closest('.zoom'); if(z) lbOpen(+z.dataset.i); });
+document.getElementById('lb-close').onclick=lbClose;
+document.getElementById('lb-prev').onclick=()=>lbShow(lbIdx-1);
+document.getElementById('lb-next').onclick=()=>lbShow(lbIdx+1);
+LB.addEventListener('click',e=>{ if(e.target===LB) lbClose(); });
+document.addEventListener('keydown',e=>{ if(LB.hidden) return; if(e.key==='Escape') lbClose(); if(e.key==='ArrowLeft') lbShow(lbIdx-1); if(e.key==='ArrowRight') lbShow(lbIdx+1); });
+let tx=null; LB.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+LB.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) lbShow(lbIdx+(dx<0?1:-1)); tx=null; });
+
+document.getElementById('proj-count').textContent=PROJECTS.length;
+document.querySelectorAll('.pc').forEach(el=>el.textContent=PROJECTS.length);
+
+/* router: one page per tab, one page per project */
+const TITLES={home:"AWSM+ Design Studio",portfolio:"Portfolio · AWSM+",about:"About · AWSM+",services:"Services · AWSM+",catalogue:"Catalogue · AWSM+",community:"Community · AWSM+",start:"Start a project · AWSM+"};
+function route(){
+  let h=(location.hash||'#home').slice(1), idx=-1; if(h==='contact') h='start'; if(h==='studio') h='about'; let pf=null; if(h.startsWith('portfolio-')){ pf=h.slice(10); h='portfolio'; } let view=h;
+  const OLD_B=['bambreeza-roof-deck']; if(h.startsWith('p-') && OLD_B.includes(h.slice(2))) h='p-bambreeza';
+  const OLD=['cafe-amanleya','amanleya','wave-cabanas','tropical-restroom','bamboo-tiki-hut','bamboo-nest','bamboo-treatment-facility','restaurant-scale-model']; if(h.startsWith('p-') && OLD.includes(h.slice(2))) h='p-amanleya-resort';
+  if(h.startsWith('p-')){ idx=PROJECTS.findIndex(p=>slug(p)===h.slice(2)); view= idx>=0?'project':'portfolio'; }
+  if(!document.querySelector(`.view[data-view="${view}"]`)) view='home';
+  document.querySelectorAll('.view').forEach(v=>v.hidden = v.dataset.view!==view);
+  if(view==='project') renderProject(idx);
+  if(view==='start') applyPending();
+  if(view==='portfolio'){ const btn=document.querySelector(`.filters button[data-f="${pf||'all'}"]`); if(btn) btn.click(); if(pf){ document.title=TYPES[pf]+' · AWSM+'; setTimeout(()=>document.querySelector('.index-head')?.scrollIntoView({block:'start'}),0); return; } }
+  const navKey = view==='project' ? 'portfolio' : view;
+  document.querySelectorAll('nav.links a').forEach(a=>{ if(a.dataset.nav===navKey) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.title = view==='project' ? PROJECTS[idx].name+" · AWSM+" : TITLES[view];
+  if(!LB.hidden) lbClose();
+  window.scrollTo(0,0);
+  drawAll();
+}
+addEventListener('hashchange',route);
+route();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150);});
+</script>
+</body>
+</html>
