@@ -538,6 +538,10 @@ a.feat:hover h3{color:var(--teal)}
 .tile{aspect-ratio:2/1;min-height:0;align-content:center;padding:0 14% 6%}
 .tile h3{font-size:clamp(22px,2.4vw,30px)}
 .tile .go{display:none}
+/* featured half-circles open into the full photo on hover, like the tiles */
+.feat .art{transition:border-radius .45s cubic-bezier(.2,.8,.2,1)}
+a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
+@media (prefers-reduced-motion: reduce){.feat .art{transition:none}}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
