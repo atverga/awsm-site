@@ -564,7 +564,7 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .featured a.feat:hover .art,.featured a.feat:focus-visible .art{width:calc(var(--hw) * 1.85)}
 }
 /* featured: four quarter circles that form one big circle, captions to the sides */
-@media (min-width:861px){
+@media (min-width:0px){
   .featured{--q:min(25vw,300px);display:grid;grid-template-columns:1fr var(--q) var(--q) 1fr;grid-template-rows:var(--q) var(--q);gap:6px;row-gap:6px;column-gap:6px;align-items:center}
   .featured a.feat{display:contents}
   .featured .feat .art{width:var(--q);height:var(--q);margin:0;aspect-ratio:auto;position:relative;transition:border-radius .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;z-index:1}
@@ -603,6 +603,17 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .tiles .tile{grid-row:1}
 }
 @media (max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* narrow screens: circle on top, captions in two columns underneath */
+@media (max-width:860px){
+  .featured{--q:min(44vw,280px);grid-template-columns:var(--q) var(--q);grid-template-rows:var(--q) var(--q) auto auto;justify-content:center;row-gap:6px}
+  .featured a.feat:nth-child(odd) .body,.featured a.feat:nth-child(even) .body{grid-column:auto;justify-self:stretch;justify-items:start;text-align:left;padding:18px 6px 8px;max-width:none}
+  .featured a.feat:nth-child(1) .body{grid-column:1;grid-row:3}.featured a.feat:nth-child(2) .body{grid-column:2;grid-row:3}
+  .featured a.feat:nth-child(3) .body{grid-column:1;grid-row:4}.featured a.feat:nth-child(4) .body{grid-column:2;grid-row:4}
+  .featured a.feat .body p{display:none}
+  .featured a.feat .body h3{font-size:22px}
+  .featured a.feat:nth-child(1) .art,.featured a.feat:nth-child(3) .art{grid-column:1}
+  .featured a.feat:nth-child(2) .art,.featured a.feat:nth-child(4) .art{grid-column:2}
+}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
