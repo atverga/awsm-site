@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awsm.ph/sitemap.xml
