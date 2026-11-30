@@ -703,6 +703,31 @@ a.feat:hover .art.photo img{transform:scale(1.04)}
 
 footer{padding:24px 0;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-size:14px;color:var(--muted)}
+
+/* ---- phone layout ---- */
+.menu-btn{display:none}
+@media (max-width:760px){
+  header.top .wrap{flex-direction:row;align-items:center;justify-content:space-between;height:64px;padding-top:0;padding-bottom:0;position:relative}
+  .menu-btn{display:grid;place-content:center;gap:6px;width:44px;height:44px;border:0;border-radius:50%;background:var(--indigo);cursor:pointer;padding:0}
+  .menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .3s}
+  header.top.open .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
+  header.top.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 20px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(14,15,44,.12);overflow:visible}
+  header.top.open nav.links{display:flex}
+  nav.links a{font-size:13px;padding:14px 4px;border-bottom:1px solid var(--line)}
+  nav.links a[aria-current="page"]{color:var(--teal);box-shadow:none;padding-bottom:14px}
+  nav.links a.nav-cta{margin-top:14px;text-align:center;padding:14px;border-bottom:0}
+  /* founder card: same vertical half-circle portrait as on a computer */
+  .card .left{--ch:340px;justify-content:center;padding:24px 0 0}
+  .card .left .strip{display:block;width:calc(var(--ch) * .2)}
+  .card .left .pwrap{height:var(--ch);width:calc(var(--ch) / 2);aspect-ratio:auto;border-radius:0 9999px 9999px 0}
+  .card .left .pwrap .portrait{object-position:50% 25%}
+  .card .left .pbadge{display:grid;left:calc(50% - var(--ch) * .25 + var(--ch) * .2 - var(--ch) * .1)}
+  /* side banners: photo on top, line underneath */
+  .banner.side .band,.banner.side.flip .band{grid-template-columns:1fr;justify-items:stretch}
+  .banner.side .pill,.banner.side.flip .pill{order:0;width:100%}
+  .banner.side.flip .band p{text-align:left}
+}
 </style>
 </head>
 <body>
@@ -710,7 +735,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <header class="top">
   <div class="wrap">
     <a class="brand-logo" href="#home" aria-label="AWSM+ Design Studio, home"><img class="logo" src="img/logo-ink.png" alt=""></a>
-    <nav class="links" aria-label="Main">
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav class="links" id="main-nav" aria-label="Main">
       <a href="#home" data-nav="home">Home</a>
       <a href="#portfolio" data-nav="portfolio">Portfolio</a>
       <a href="#services" data-nav="services">Services</a>
@@ -1597,6 +1623,14 @@ function route(){
 addEventListener('hashchange',route);
 route();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,150);});
+</script>
+
+<script>
+(function(){var h=document.querySelector('header.top'),b=h&&h.querySelector('.menu-btn');if(!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+h.querySelectorAll('nav.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+window.addEventListener('hashchange',function(){set(false)});})();
 </script>
 </body>
 </html>
