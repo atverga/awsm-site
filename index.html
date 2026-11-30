@@ -542,6 +542,27 @@ a.feat:hover h3{color:var(--teal)}
 .feat .art{transition:border-radius .45s cubic-bezier(.2,.8,.2,1)}
 a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
 @media (prefers-reduced-motion: reduce){.feat .art{transition:none}}
+/* featured: each pair of projects forms one circle, split vertically; a small split circle in the middle holds the numbers */
+@media (min-width:761px){
+  .featured{column-gap:0;row-gap:clamp(40px,5vw,64px)}
+  .feat .art{width:52%;aspect-ratio:1/2;margin:0}
+  .featured a.feat:nth-child(odd) .art{margin-left:auto;border-radius:9999px 0 0 9999px}
+  .featured a.feat:nth-child(even) .art{margin-right:auto;border-radius:0 9999px 9999px 0}
+  .featured a.feat:nth-child(odd) .body{justify-items:end;text-align:right;padding-right:28px}
+  .featured a.feat:nth-child(even) .body{justify-items:start;text-align:left;padding-left:28px}
+  .feat .art .yr{display:none}
+  .feat .art .no{top:50%;bottom:auto;transform:translateY(-50%);width:34px;height:68px;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:var(--caps);font-weight:600;font-size:13px;letter-spacing:.06em;opacity:1;text-shadow:none;z-index:2}
+  .featured a.feat:nth-child(odd) .art .no{left:auto;right:0;border-radius:9999px 0 0 9999px;padding-left:8px}
+  .featured a.feat:nth-child(even) .art .no{right:auto;left:0;border-radius:0 9999px 9999px 0;padding-right:8px}
+  .featured a.feat:hover .art,.featured a.feat:focus-visible .art{border-radius:26px;width:94%}
+  .feat .art{transition:border-radius .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
+  .featured a.feat:hover .art .no{border-radius:999px}
+}
+@media (min-width:761px){
+  .featured{--hw:calc((min(100vw,1180px) - 2*clamp(16px,4vw,40px)) / 2 * .52)}
+  .feat .art{aspect-ratio:auto;width:var(--hw);height:calc(var(--hw) * 2)}
+  .featured a.feat:hover .art,.featured a.feat:focus-visible .art{width:calc(var(--hw) * 1.85)}
+}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
