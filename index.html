@@ -639,6 +639,15 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
 .trow .tile:hover,.trow .tile:focus-visible{flex-grow:2}
 @media (max-width:520px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.trow{display:contents}.trow .tile{height:auto;aspect-ratio:2/1}}
 @media (prefers-reduced-motion: reduce){.trow .tile{transition:none}}
+/* featured: more breathing room between the circle and its captions */
+@media (min-width:861px){
+  .featured{--q:min(23vw,270px);padding-block:28px}
+  .featured a.feat .body{padding:0 clamp(40px,5vw,64px);max-width:360px}
+  .featured a.feat .body p{font-size:14px;line-height:1.5}
+  .featured a.feat:hover .art,.featured a.feat:focus-visible .art{transform:scale(1.07)}
+  .featured a.feat:nth-child(1) .body,.featured a.feat:nth-child(2) .body{align-self:center}
+  .featured a.feat:nth-child(3) .body,.featured a.feat:nth-child(4) .body{align-self:center}
+}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
