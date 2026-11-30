@@ -659,6 +659,10 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
 .banner.side.flip .pill{order:2;aspect-ratio:240/301;border-radius:9999px 9999px 0 0}
 .banner.side.flip .band p{text-align:right}
 @media (max-width:640px){.banner.side.flip .band{grid-template-columns:1fr;justify-items:center}.banner.side.flip .pill{width:min(300px,80vw)}.banner.side.flip .pill{order:0}.banner.side.flip .band p{text-align:left}}
+.banner.side.flip .band{grid-template-columns:minmax(0,1fr) clamp(300px,44vw,560px)}
+.banner.side.flip .arches{order:2;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.banner.side.flip .arches .pill{order:0}
+@media (max-width:640px){.banner.side.flip .arches{order:0;width:min(420px,92vw)}.banner.side.flip .arches .pill{width:auto}}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
@@ -775,7 +779,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   </section>
 
   <section class="banner side flip" aria-label="Studio statement">
-    <div class="band"><div class="pill"><img src="img/wave-cabanas-sun.jpg" alt="Inside a Wave Cabana in Cateel, bamboo deck and benches with the sun coming through" loading="lazy"></div><p>Every project is a chance to curate wonder in a space.</p></div>
+    <div class="band"><div class="arches"><div class="pill"><img src="img/wave-cabanas-sun.jpg" alt="Inside a Wave Cabana in Cateel, bamboo deck and benches with the sun coming through" loading="lazy"></div><div class="pill"><img src="img/wave-cabanas-table.jpg" alt="Inside a Wave Cabana in Cateel, a bamboo table under the curved roof" loading="lazy"></div></div><p>Every project is a chance to curate wonder in a space.</p></div>
   </section>
 
   <section class="block alt" aria-label="Explore the site">
