@@ -650,6 +650,10 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .card .left .pwrap{width:min(78%,320px);height:auto;aspect-ratio:2/1;border-radius:0 0 9999px 9999px}
   .card .left .pbadge{display:none}
 }
+/* founder portrait: keep the card layout, show the photo in its original colours */
+.card .left .pwrap{background:transparent}
+.card .left .pwrap .portrait{filter:none}
+.card .left .pwrap::before,.card .left .pwrap::after{display:none}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
