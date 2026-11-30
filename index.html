@@ -625,6 +625,16 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
 }
 .tiles .tile{transition:border-radius .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .tiles .tile:nth-child(even):hover,.tiles .tile:nth-child(even):focus-visible{margin-left:calc(var(--tw) * -1.2)}
+/* founder card: portrait as a true vertical half-circle */
+.card{grid-template-columns:auto minmax(0,1fr);min-height:clamp(440px,46vw,560px)}
+.card .left{min-height:0;background:transparent}
+.card .left .portrait{position:static;display:block;height:100%;width:auto;aspect-ratio:1/2;max-width:none;object-fit:cover;object-position:50% 30%;border-radius:0 9999px 9999px 0}
+@media (max-width:820px){.card{grid-template-columns:1fr;min-height:0}.card .left{display:grid;justify-items:center;padding-top:24px}.card .left .portrait{height:auto;width:min(70%,300px);aspect-ratio:2/1;object-position:50% 25%;border-radius:0 0 9999px 9999px}}
+@media (min-width:821px){
+  .card{--ch:clamp(440px,42vw,540px);min-height:var(--ch)}
+  .card .left{align-self:stretch;display:flex;align-items:center}
+  .card .left .portrait{height:var(--ch);width:calc(var(--ch) / 2)}
+}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
