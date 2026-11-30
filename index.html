@@ -648,6 +648,10 @@ a.feat:hover .art,a.feat:focus-visible .art{border-radius:26px}
   .featured a.feat:nth-child(1) .body,.featured a.feat:nth-child(2) .body{align-self:center}
   .featured a.feat:nth-child(3) .body,.featured a.feat:nth-child(4) .body{align-self:center}
 }
+/* side banner: the whole building in a D-shape, the line beside it */
+.banner.side .band{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,56px)}
+.banner.side .pill{aspect-ratio:787/504;border-radius:26px 9999px 9999px 26px}
+@media (max-width:640px){.banner.side .band{grid-template-columns:1fr}.banner.side .pill{aspect-ratio:787/504}}
 /* photos */
 .thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}
 .thumb.ph{display:inline-block;background:var(--mist);border:1px solid var(--line)}
@@ -732,7 +736,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <div class="stat"><b>2025</b><span>AWSM+ founded on Samal</span></div>
   </div>
 
-  <section class="banner" aria-label="Studio statement">
+  <section class="banner side" aria-label="Studio statement">
     <div class="band"><div class="pill"><img src="img/tropical-restroom-1.jpg" alt="The Amanleya tropical restroom, a bamboo pavilion in Cateel" loading="lazy"></div><p>What will this place<br>feel like in twenty years?</p></div>
   </section>
 
