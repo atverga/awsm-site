@@ -791,6 +791,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   .featured .culm .n4{margin:calc(var(--q) * .13) 0 0 calc(var(--q) * .13)}
 }
 @media (max-width:860px){.featured .culm{grid-column:1 / 3;grid-row:1 / 3}.featured{--q:min(40vw,280px);padding-top:16px}}
+
+/* ---- featured wheel ---- */
+.wheel-host{margin-inline:calc(50% - 50vw)}
+.wheel-sec{position:relative;height:calc(100vh - var(--hdr,80px) + (var(--n) - 1) * 75vh);height:calc(100svh - var(--hdr,80px) + (var(--n) - 1) * 75svh)}
+.wheel-stage{position:sticky;top:var(--hdr,80px);height:calc(100vh - var(--hdr,80px));height:calc(100svh - var(--hdr,80px));overflow:hidden;
+  --wR:min(40vh,340px,30vw);--wri:calc(var(--wR) * .4);--cx:30%;--cy:50%}
+.wheel{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--wR) * 2);aspect-ratio:1;transform:translate(-50%,-50%);will-change:transform}
+.wedge{position:absolute;inset:0;display:block;will-change:transform,opacity;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wR) - 1px),transparent var(--wR)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wR) - 1px),transparent var(--wR)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg);
+  mask-composite:intersect;background:var(--mist)}
+.wedge img{position:absolute;left:calc(50% + var(--wri) * .68);top:calc(50% - var(--wR) * .72);width:calc(var(--wR) - var(--wri) * .68);height:calc(var(--wR) * 1.44);object-fit:cover;display:block}
+.wheel-hole{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--wri) * 2 - 14px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,var(--mist) 0 58%,transparent 59%),repeating-radial-gradient(circle,transparent 0 7px,color-mix(in srgb,var(--ink) 7%,transparent) 7px 8px);display:grid;place-items:center}
+.wheel-hole .hn{font-family:var(--display);font-size:calc(var(--wri) * .5);line-height:1;color:var(--ink)}
+.wheel-caps{position:absolute;left:calc(var(--cx) + var(--wR) * 1.25);right:6%;top:50%;transform:translateY(-50%);display:grid}
+.wcap{grid-area:1/1;display:grid;gap:8px;align-content:center;text-decoration:none;color:inherit;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),visibility 0s .55s}
+.wcap.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .1s,transform .55s .1s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.wcap .wno{font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.wcap .where{color:var(--teal);font-family:var(--caps);font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.wcap h3{font-family:var(--display);font-size:clamp(36px,4.6vw,64px);line-height:1;text-transform:lowercase;margin:0}
+.wcap p{margin:4px 0 0;color:var(--muted);max-width:38ch}
+.wcap .more{margin-top:10px;font-family:var(--caps);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.wcap:hover h3{color:var(--teal)}
+.wheel-dots{position:absolute;left:calc(var(--cx) + var(--wR) * 1.25);bottom:clamp(20px,6vh,48px);display:flex;gap:8px}
+.wheel-dots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .3s,width .3s}
+.wheel-dots i.on{background:var(--teal);width:24px;border-radius:8px}
+@media (max-width:760px){
+  .wheel-stage{--wR:min(64vw,38svh);--cx:8vw;--cy:33%}
+  .wheel-hole .hn{display:none}
+  .wheel-caps{left:0;right:0;top:auto;bottom:0;transform:none;padding:36px 20px calc(env(safe-area-inset-bottom) + 48px);background:linear-gradient(180deg,transparent,var(--paper) 34px)}
+  .wcap h3{font-size:34px}
+  .wcap p{font-size:15px}
+  .wheel-dots{left:20px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:2}
+}
 </style>
 </head>
 <body>
@@ -1384,8 +1420,43 @@ const featHTML = feats.map((p,k)=>`
     <div class="art photo" style="--bg:${bgOf(k)}">${imgs(p)[0]?`<img src="img/${imgs(p)[0]}" alt="${p.name}" loading="lazy">`:`<canvas data-kind="${k}" aria-hidden="true"></canvas>`}<span class="yr caps">${p.yr}</span><span class="no">${pad(p.i+1)}</span></div>
     <div class="body"><span class="where">${p.where}${p.g==="kc"?" · with Kawayan Collective":p.g==="hayag"?" · with Bamboo Bootcamp":""}</span><h3>${p.name}</h3><p>${p.desc}</p></div>
   </a>`).join('');
-const culmHTML = `<div class="culm" aria-hidden="true">${feats.map((p,k)=>`<span class="n n${k+1}">${pad(p.i+1)}</span>`).join('')}</div>`;
-document.querySelectorAll('.featured').forEach(el=>el.innerHTML=featHTML+culmHTML);
+/* featured wheel: a bamboo cross-section that turns as you scroll, one wedge at a time */
+const wheelHTML = `<div class="wheel-sec" style="--n:${feats.length}">
+  <div class="wheel-stage">
+    <div class="wheel">${feats.map((p,k)=>`<a class="wedge" href="#p-${slug(p)}" style="--i:${k}" tabindex="-1" aria-hidden="true">${imgs(p)[0]?`<img src="img/${imgs(p)[0]}" alt="" loading="lazy">`:''}</a>`).join('')}</div>
+    <div class="wheel-hole" aria-hidden="true"><span class="hn">01</span></div>
+    <div class="wheel-caps">${feats.map((p,k)=>`<a class="wcap${k?'':' on'}" href="#p-${slug(p)}" style="--i:${k}">
+      <span class="wno">${pad(k+1)} / ${pad(feats.length)}</span>
+      <span class="where">${p.where}${p.g==="kc"?" · with Kawayan Collective":p.g==="hayag"?" · with Bamboo Bootcamp":""}</span>
+      <h3>${p.name}</h3><p>${p.desc}</p><span class="more">View project <span aria-hidden="true">→</span></span></a>`).join('')}</div>
+    <div class="wheel-dots" aria-hidden="true">${feats.map((p,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>
+  </div>
+</div>`;
+document.querySelectorAll('.featured').forEach(el=>{el.className='wheel-host';el.innerHTML=wheelHTML;});
+(function(){
+  const secs=[...document.querySelectorAll('.wheel-sec')]; if(!secs.length) return;
+  const N=feats.length, sm=x=>x*x*(3-2*x);
+  let ticking=false;
+  function upd(){
+    ticking=false;
+    const hdr=(document.querySelector('header.top')||{}).offsetHeight||0;
+    document.documentElement.style.setProperty('--hdr',hdr+'px');
+    secs.forEach(sec=>{
+      if(!sec.offsetParent) return;
+      const stage=sec.firstElementChild, r=sec.getBoundingClientRect(), total=Math.max(1,sec.offsetHeight-stage.offsetHeight);
+      const t=Math.min(1,Math.max(0,(hdr-r.top)/total)), raw=t*(N-1), k=Math.floor(raw), f=raw-k;
+      const p=Math.min(N-1,k+sm(Math.min(1,Math.max(0,(f-.2)/.6))));
+      sec.querySelector('.wheel').style.transform=`translate(-50%,-50%) rotate(${-p*90}deg)`;
+      sec.querySelectorAll('.wedge').forEach((w,i)=>{const c=Math.max(0,1-Math.abs(p-i)*1.5);w.style.transform=`rotate(${i*90}deg) scale(${1+.13*c})`;w.style.opacity=(.5+.5*c).toFixed(3);w.style.zIndex=c>.5?2:1;});
+      const a=Math.round(p);
+      sec.querySelectorAll('.wcap').forEach((c,i)=>c.classList.toggle('on',i===a));
+      sec.querySelectorAll('.wheel-dots i').forEach((d,i)=>d.classList.toggle('on',i===a));
+      const hn=sec.querySelector('.hn'); const v=pad(a+1); if(hn.textContent!==v) hn.textContent=v;
+    });
+  }
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(upd);}};
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(req,60)); req(); setTimeout(req,300);
+})();
 
 /* project pages */
 function partsHTML(p,G){
