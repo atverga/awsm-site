@@ -798,25 +798,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 @property --wro{syntax:'<length>';inherits:false;initial-value:0px}
 @property --wH{syntax:'<length>';inherits:false;initial-value:0px}
 @property --wL{syntax:'<length>';inherits:false;initial-value:0px}
+@property --wC{syntax:'<length>';inherits:false;initial-value:0px}
 .wheel-host{margin-inline:calc(50% - 50vw)}
 .wheel-sec{position:relative;height:calc(100vh - var(--hdr,80px) + (var(--n) - 1) * 90vh);height:calc(100svh - var(--hdr,80px) + (var(--n) - 1) * 90svh)}
 .wheel-stage{position:sticky;top:var(--hdr,80px);height:calc(100vh - var(--hdr,80px));height:calc(100svh - var(--hdr,80px));overflow:hidden;
   --wR:min(38vh,300px,26vw);--wri:calc(var(--wR) * .36);--wMax:calc(var(--wR) * 2.4);
-  --cxw:30%;--cy:50%;--open-ws:.8;--open-cx:22%;--open-L:calc(var(--wR) * 2.3);--open-H:calc(var(--wR) * .55);
+  --cxw:30%;--cy:50%;--open-ws:.8;--open-cx:22%;--open-L:calc(var(--wR) * 2);--open-H:calc(var(--wR) * .86);
   transition:--cxw .8s cubic-bezier(.2,.8,.2,1)}
 .wheel-stage.rest{--cxw:var(--open-cx)}
 .wheel{position:absolute;left:var(--cxw);top:var(--cy);width:0;height:0;--ws:1;transform:rotate(var(--rot,0deg)) scale(var(--ws));transition:--ws .8s cubic-bezier(.2,.8,.2,1)}
 .wheel-stage.rest .wheel{--ws:var(--open-ws)}
 .wedge{position:absolute;left:calc(var(--wMax) * -1);top:calc(var(--wMax) * -1);width:calc(var(--wMax) * 2);height:calc(var(--wMax) * 2);display:block;
   transform:rotate(calc(var(--i) * 90deg));opacity:.42;z-index:1;
-  --wro:var(--wR);--wH:var(--wMax);--wL:var(--wMax);
-  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wro) - 1px),transparent var(--wro)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg),radial-gradient(circle var(--wH) at calc(50% + var(--wL)) 50%,#000 calc(var(--wH) - 1px),transparent var(--wH)),linear-gradient(180deg,transparent calc(50% - var(--wH)),#000 calc(50% - var(--wH)),#000 calc(50% + var(--wH)),transparent calc(50% + var(--wH))),linear-gradient(90deg,#000 calc(50% + var(--wL)),transparent calc(50% + var(--wL)));
+  --wro:var(--wR);--wH:var(--wMax);--wL:var(--wMax);--wC:0px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wro) - 1px),transparent var(--wro)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg),radial-gradient(circle var(--wC) at calc(50% + var(--wL)) 50%,#000 calc(var(--wC) - 1px),transparent var(--wC)),linear-gradient(180deg,transparent calc(50% - var(--wH)),#000 calc(50% - var(--wH)),#000 calc(50% + var(--wH)),transparent calc(50% + var(--wH))),linear-gradient(90deg,#000 calc(50% + var(--wL)),transparent calc(50% + var(--wL)));
   -webkit-mask-composite:source-in,source-in,source-over,source-in,source-over;
-  mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wro) - 1px),transparent var(--wro)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg),radial-gradient(circle var(--wH) at calc(50% + var(--wL)) 50%,#000 calc(var(--wH) - 1px),transparent var(--wH)),linear-gradient(180deg,transparent calc(50% - var(--wH)),#000 calc(50% - var(--wH)),#000 calc(50% + var(--wH)),transparent calc(50% + var(--wH))),linear-gradient(90deg,#000 calc(50% + var(--wL)),transparent calc(50% + var(--wL)));
+  mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--wri) - .5px),#000 calc(var(--wri) + .5px),#000 calc(var(--wro) - 1px),transparent var(--wro)),conic-gradient(from 46deg at 50% 50%,#000 0deg 88deg,transparent 88deg 360deg),radial-gradient(circle var(--wC) at calc(50% + var(--wL)) 50%,#000 calc(var(--wC) - 1px),transparent var(--wC)),linear-gradient(180deg,transparent calc(50% - var(--wH)),#000 calc(50% - var(--wH)),#000 calc(50% + var(--wH)),transparent calc(50% + var(--wH))),linear-gradient(90deg,#000 calc(50% + var(--wL)),transparent calc(50% + var(--wL)));
   mask-composite:intersect,intersect,add,intersect,add;
   transition:--wro .8s cubic-bezier(.2,.8,.2,1),--wH .8s cubic-bezier(.2,.8,.2,1),--wL .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
 .wedge.on{opacity:1;z-index:2}
-.wedge.open{--wro:calc(var(--wMax) * 1.5);--wH:var(--open-H);--wL:calc(var(--open-L) - var(--open-H))}
+.wedge.open{--wro:calc(var(--wMax) * 1.5);--wH:var(--open-H);--wL:var(--open-L)}
 .wedge img{position:absolute;display:block;object-fit:cover;left:calc(50% + var(--wri) * .66);top:calc(50% - var(--wR) * .72);width:calc(var(--wR) - var(--wri) * .66);height:calc(var(--wR) * 1.44);
   transition:top .8s cubic-bezier(.2,.8,.2,1),width .8s cubic-bezier(.2,.8,.2,1),height .8s cubic-bezier(.2,.8,.2,1)}
 .wedge.open img{top:calc(50% - var(--open-H));width:calc(var(--open-L) - var(--wri) * .66);height:calc(var(--open-H) * 2)}
@@ -833,7 +834,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 .wheel-dots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .3s,width .3s}
 .wheel-dots i.on{background:var(--teal);width:24px;border-radius:8px}
 @media (max-width:760px){
-  .wheel-stage{--wR:min(44vw,24svh);--cxw:50%;--cy:calc(var(--wR) + 16px);--open-ws:.66;--open-cx:calc(16px + var(--wR) * .66);--open-L:calc(var(--wR) * 2.15);--open-H:calc(var(--wR) * .5)}
+  .wheel-stage{--wR:min(44vw,24svh);--cxw:50%;--cy:calc(var(--wR) + 16px);--open-ws:.66;--open-cx:calc(16px + var(--wR) * .66);--open-L:calc(var(--wR) * 2.15);--open-H:calc(var(--wR) * .94)}
   .wheel-caps{left:20px;right:20px;top:calc(var(--wR) * 2 + 40px);transform:none;align-content:start}
   .wcap{align-content:start}
   .wcap h3{font-size:34px}
